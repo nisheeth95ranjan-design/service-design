@@ -1,464 +1,602 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antarāl · Mobile</title>
-<meta name="description" content="Antarāl: know your worth on the way in, see trouble early, and never face the way out alone. Service design prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&display=block" rel="stylesheet">
 <style>
 :root{
-  --blue:#1A73E8; --blue-l:#E8F0FE; --blue-on:#D3E3FD; --blue-ink:#041E49;
-  --red:#D93025; --red-b:#EA4335; --red-l:#FCE8E6;
-  --yel:#B06000; --yel-b:#FBBC04; --yel-l:#FEF7E0;
-  --grn:#188038; --grn-b:#34A853; --grn-l:#E6F4EA;
-  --ink:#1F1F1F; --mut:#5F6368; --ic:#444746;
-  --page:#F8FAFD; --panel:#FFFFFF; --card:#F1F3F4; --line:#E8EAED; --search:#E9EEF6;
-  --r-card:24px; --r-pill:100px;
-  --font:"Google Sans Flex","Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+  --text:#172B4D; --text-subtle:#44546F; --text-subtlest:#626F86; --text-inverse:#fff;
+  --brand:#0C66E4; --brand-hover:#0055CC; --link:#0C66E4;
+  --surface:#FFFFFF; --sunken:#F7F8F9; --neutral:#091E420F; --neutral-hover:#091E4224;
+  --border:#091E4224; --border-input:#8590A2;
+  --selected-bg:#E9F2FF; --selected-text:#0C66E4;
+  --danger:#C9372C; --danger-text:#AE2E24; --danger-bg:#FFECEB;
+  --success:#1F845A; --success-text:#216E4E; --success-bg:#DCFFF1;
+  --warn:#E2B203; --warn-text:#A54800; --warn-bg:#FFF7D6;
+  --info-text:#0055CC; --info-bg:#E9F2FF;
+  --disc-text:#5E4DB2; --disc-bg:#F3F0FF;
+  --c1:#1D7AFC; --c2:#E06C00; --c3:#8270DB; --c-neutral:#8590A2; --grid:#091E4214;
+  --shadow-raised:0 1px 1px #091E4240,0 0 1px #091E424F;
+  --shadow-overlay:0 8px 12px #091E4226,0 0 1px #091E424F;
+  --font:Inter,"Atlassian Sans",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";color:var(--ic);flex:none;user-select:none}
+html,body{margin:0;background:var(--sunken);color:var(--text);font:400 14px/20px var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+.ms{font-family:"Material Symbols Outlined";font-weight:300;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;font-feature-settings:"liga";color:var(--text-subtle);flex:none;user-select:none;vertical-align:middle}
+.ms.sm{font-size:16px}
 .ms.fill{font-variation-settings:"FILL" 1}
 
 /* ---------- shell ---------- */
-.app{display:grid;grid-template-columns:272px 1fr;grid-template-rows:72px 1fr;min-height:100vh}
-.drawer{grid-row:1/3;padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:24px;color:var(--ic)}
-.brand .dot{width:28px;height:28px;border-radius:50%;background:var(--blue)}
-.mode{padding:4px 16px 12px}
-.action{display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:16px;border:0;cursor:pointer;font-weight:500;margin-bottom:12px;text-align:left}
-.action.calm{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.action.calm .ms{color:var(--red)}
-.action.layoff{background:var(--red-l);color:var(--red)}
-.action.layoff .ms{color:var(--red)}
-.action.back{background:var(--blue-l);color:var(--blue)}
-.action.back .ms{color:var(--blue)}
-.navi{display:flex;align-items:center;gap:14px;padding:12px 20px;border-radius:var(--r-pill);color:var(--ic);font-weight:500}
-.navi:hover{background:#E9EEF6}
-.navi.on{background:var(--blue-on);color:var(--blue-ink);font-weight:700}
-.navi.on .ms{color:var(--blue-ink);font-variation-settings:"FILL" 1}
-.drawer .foot{margin-top:auto;padding:16px;font-size:12px;color:var(--mut)}
-.top{display:flex;align-items:center;gap:16px;padding:12px 24px 12px 0}
-.search{flex:0 1 720px;display:flex;align-items:center;gap:14px;background:var(--search);border-radius:28px;padding:0 20px;height:48px;color:var(--mut)}
-.search input{border:0;background:transparent;outline:0;flex:1;font-size:15px}
-.top .right{margin-left:auto;display:flex;align-items:center;gap:18px}
-.avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:500;flex:none}
-main{background:var(--panel);border-radius:24px;margin:0 24px 24px 0;padding:28px 40px 40px;min-height:calc(100vh - 96px)}
+.app{display:grid;grid-template-columns:240px 1fr;grid-template-rows:56px 1fr;min-height:100vh}
+.topnav{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;color:var(--text);min-width:208px}
+.logo i{width:24px;height:24px;border-radius:6px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:13px}
+.search{display:flex;align-items:center;gap:6px;height:32px;padding:0 8px;border:1px solid var(--border-input);border-radius:3px;background:var(--surface);flex:0 1 360px}
+.search:focus-within{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.search input{border:0;outline:0;background:transparent;flex:1;min-width:0}
+.search input::placeholder{color:var(--text-subtlest)}
+.topnav .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.iconbtn{width:32px;height:32px;border-radius:3px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{background:var(--neutral)}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--c3);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.sidenav{background:var(--surface);border-right:1px solid var(--border);padding:16px 8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:56px;height:calc(100vh - 56px)}
+.sidenav .h{font-size:11px;font-weight:600;color:var(--text-subtlest);text-transform:uppercase;letter-spacing:.02em;padding:8px 12px 4px}
+.navi{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-radius:3px;color:var(--text-subtle);font-weight:500}
+.navi:hover{background:var(--neutral);text-decoration:none}
+.navi.on{background:var(--selected-bg);color:var(--selected-text)}
+.navi.on .ms{color:var(--selected-text)}
+.sidenav .foot{margin-top:auto;padding:12px;font-size:12px;line-height:16px;color:var(--text-subtlest)}
+main{padding:24px 40px 48px;max-width:1240px;width:100%}
 .mobilebar,.bottomnav{display:none}
 
-/* ---------- content ---------- */
-h1{font-size:32px;font-weight:400;margin:0}
-.sub{color:var(--mut);margin:6px 0 24px}
-.grid{display:grid;gap:16px;align-items:start}
-.g2{grid-template-columns:1fr 1fr}
-.g3{grid-template-columns:repeat(3,1fr)}
-.col{display:flex;flex-direction:column;gap:16px}
-.card{background:var(--card);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:12px}
-.card.link{cursor:pointer;transition:filter .15s}
-.card.link:hover{filter:brightness(.97)}
-.card.blue{background:var(--blue);color:#fff}
-.card.blue .lbl{color:#D2E3FC}
-.card.bl{background:var(--blue-l)} .card.rl{background:var(--red-l)} .card.yl{background:var(--yel-l)} .card.gl{background:var(--grn-l)}
-.card.outline{background:#fff;border:1px solid var(--line)}
-.lbl{font-size:13px;font-weight:500;color:var(--mut)}
-.big{font-size:44px;font-weight:400;line-height:1.1}
-.mid{font-size:24px;font-weight:400}
-.muted{color:var(--mut);font-size:13px}
-.row{display:flex;align-items:center;gap:10px;min-height:28px}
-.row .grow{flex:1}
-.row .val{font-weight:500}
-.chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:500;white-space:nowrap}
-.c-g{background:var(--grn-l);color:var(--grn)} .c-r{background:var(--red-l);color:var(--red)} .c-y{background:var(--yel-l);color:var(--yel)} .c-b{background:var(--blue-l);color:var(--blue)} .c-w{background:#fff;color:var(--blue)} .c-bs{background:var(--blue);color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-pill);padding:10px 24px;border:0;cursor:pointer;font-weight:500;background:var(--blue);color:#fff;font-size:14px}
-.btn .ms{font-size:18px;color:inherit}
-.btn.out{background:transparent;border:1px solid #747775;color:var(--blue)}
-.btn.red{background:var(--red)} .btn.grn{background:var(--grn)}
-.btn.block{width:100%}
-.btn:disabled{opacity:.6;cursor:default}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
-.bar>i{display:block;height:100%;border-radius:4px;background:var(--blue)}
-.card.blue .bar{background:#8AB4F8} .card.blue .bar>i{background:#fff}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;flex:none}
-.banner{display:flex;align-items:center;gap:16px;background:var(--red-l);border-radius:var(--r-card);padding:18px 24px;margin-bottom:16px}
-.banner .ms{color:var(--red);font-size:28px}
-.banner b{color:var(--red);font-weight:500;font-size:17px}
-.check{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:30px}
-.check input{display:none}
-.check .ms{color:var(--ic)}
-.check.done span.t{color:var(--mut)}
-.check.done .ms{color:var(--grn)}
-.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
-.field label{font-size:12px;color:var(--mut);font-weight:500}
-.field input,.inp{border:1px solid #C4C7C5;border-radius:12px;padding:10px 12px;background:#fff;outline:0}
-.field input:focus,.inp:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-.fields{display:flex;gap:12px;flex-wrap:wrap}
-.toggle{width:44px;height:26px;border-radius:13px;background:#C4C7C5;position:relative;border:0;cursor:pointer;flex:none}
-.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
-.toggle.on{background:var(--blue)} .toggle.on::after{left:21px}
-.quote{font-style:italic;background:#fff;border-radius:16px;padding:14px 16px}
-.timeline .row{border-left:2px solid var(--line);padding-left:12px;margin-left:10px}
+/* stage menu */
+.stage{position:relative}
+.stagebtn{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 8px;border:0;border-radius:3px;background:var(--neutral);cursor:pointer}
+.stagebtn:hover{background:var(--neutral-hover)}
+.menu{position:absolute;right:0;top:38px;width:240px;background:var(--surface);border-radius:4px;box-shadow:var(--shadow-overlay);padding:6px 0;display:none;z-index:30}
+.menu.open{display:block}
+.menu .h{font-size:11px;font-weight:600;color:var(--text-subtlest);text-transform:uppercase;padding:6px 16px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:8px 16px;text-align:left;cursor:pointer;border-left:2px solid transparent}
+.menu button:hover{background:var(--neutral)}
+.menu button.on{background:var(--selected-bg);border-left-color:var(--brand);color:var(--selected-text)}
+.menu hr{border:0;border-top:1px solid var(--border);margin:6px 0}
 
-/* dialog + toast */
-dialog{border:0;border-radius:28px;padding:24px;max-width:560px;width:calc(100% - 32px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
-dialog::backdrop{background:rgba(0,0,0,.32)}
-dialog h2{font-weight:400;font-size:24px;margin:0 0 8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#303030;color:#fff;padding:14px 20px;border-radius:12px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
-.toast{opacity:0;pointer-events:none}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+/* ---------- type & layout ---------- */
+.crumb{font-size:14px;color:var(--text-subtlest);margin-bottom:4px}
+h1{font-size:24px;line-height:28px;font-weight:600;margin:0 0 20px;letter-spacing:-.01em}
+h2{font-size:16px;line-height:20px;font-weight:600;margin:0}
+.grid{display:grid;gap:16px;align-items:start}
+.tiles{align-items:stretch}
+.g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g21{grid-template-columns:2fr 1fr}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--surface);border-radius:8px;box-shadow:var(--shadow-raised);padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .hd{display:flex;align-items:center;gap:8px;min-height:24px}
+.card .hd h2{flex:1}
+.stat .k{font-size:12px;font-weight:600;color:var(--text-subtle)}
+.stat .v{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.01em}
+.stat .s{font-size:12px;color:var(--text-subtlest)}
+.sub{color:var(--text-subtlest);font-size:12px;line-height:16px}
+.row{display:flex;align-items:center;gap:10px;min-height:32px}
+.row .grow{flex:1;min-width:0}
+.list .row+.row{border-top:1px solid var(--border)}
+.b{font-weight:600}
+.right-t{color:var(--text-subtle);font-size:13px;white-space:nowrap}
+
+/* lozenge */
+.loz{display:inline-flex;align-items:center;height:16px;padding:0 4px;border-radius:3px;font-size:11px;line-height:16px;font-weight:700;text-transform:uppercase;white-space:nowrap;background:var(--neutral);color:var(--text-subtle)}
+.loz.ok{background:var(--success-bg);color:var(--success-text)} .loz.bad{background:var(--danger-bg);color:var(--danger-text)}
+.loz.warn{background:var(--warn-bg);color:var(--warn-text)} .loz.info{background:var(--info-bg);color:var(--info-text)}
+.loz.new{background:var(--disc-bg);color:var(--disc-text)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:3px;border:0;cursor:pointer;font-weight:500;background:var(--neutral);color:var(--text-subtle);white-space:nowrap;text-decoration:none!important}
+.btn:hover{background:var(--neutral-hover)}
+.btn .ms{font-size:18px;color:inherit}
+.btn.primary{background:var(--brand);color:#fff} .btn.primary:hover{background:var(--brand-hover)}
+.btn.danger{background:var(--danger);color:#fff} .btn.danger:hover{background:#AE2E24}
+.btn.subtle{background:transparent} .btn.subtle:hover{background:var(--neutral)}
+.btn.link{background:transparent;color:var(--link);padding:0 4px;height:auto}
+.btn.link:hover{text-decoration:underline!important;background:transparent}
+.btn.block{width:100%}
+.btn:disabled{background:var(--neutral);color:#091E424F;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* section message */
+.msg{display:flex;gap:12px;padding:12px 16px;border-radius:3px;background:var(--info-bg)}
+.msg .ms{font-variation-settings:"FILL" 1}
+.msg.err{background:var(--danger-bg)} .msg.err>.ms{color:var(--danger)}
+.msg.warn{background:var(--warn-bg)} .msg.warn>.ms{color:var(--warn-text)}
+.msg.info>.ms{color:var(--brand)}
+.msg.ok{background:var(--success-bg)} .msg.ok>.ms{color:var(--success)}
+.msg .t{font-weight:600}
+.msg .a{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
+.msg .a button,.msg .a a{background:none;border:0;padding:0;color:var(--link);cursor:pointer;font-weight:500}
+.msg .a button:hover{text-decoration:underline}
+
+/* progress */
+.prog{height:6px;border-radius:3px;background:var(--neutral);overflow:hidden}
+.prog>i{display:block;height:100%;border-radius:3px;background:var(--brand)}
+.prog.ok>i{background:var(--success)}
+
+/* checkbox, toggle, field */
+.check{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer}
+.check input{position:absolute;opacity:0;pointer-events:none}
+.check .box{width:16px;height:16px;border:2px solid var(--border-input);border-radius:3px;display:grid;place-items:center;flex:none}
+.check input:checked+.box{background:var(--brand);border-color:var(--brand)}
+.check input:checked+.box::after{content:"";width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:focus-visible+.box{outline:2px solid var(--brand);outline-offset:2px}
+.check.done .t{color:var(--text-subtlest);text-decoration:line-through}
+.toggle{width:40px;height:20px;border-radius:10px;background:var(--border-input);position:relative;border:0;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle.on{background:var(--success)} .toggle.on::after{left:24px}
+.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:130px}
+.field label{font-size:12px;font-weight:600;color:var(--text-subtle)}
+.inp,.field input{height:36px;border:1px solid var(--border-input);border-radius:3px;padding:0 8px;background:var(--surface);outline:0;width:100%}
+.inp:focus,.field input:focus{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.fields{display:flex;gap:12px;flex-wrap:wrap}
+details>summary{list-style:none;cursor:pointer;color:var(--link);font-weight:500;display:inline-flex;align-items:center;gap:2px}
+details>summary::-webkit-details-marker{display:none}
+details>summary .ms{color:var(--link);transition:transform .15s}
+details[open]>summary .ms{transform:rotate(180deg)}
+details>div{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.info{cursor:help;color:var(--text-subtlest)}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none}
+
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-subtle)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend i.line{height:2px;border-radius:1px;width:14px}
+.stack{display:flex;gap:2px;height:16px}
+.stack>i{display:block;height:100%;cursor:default}
+.stack>i:first-child{border-radius:4px 0 0 4px} .stack>i:last-child{border-radius:0 4px 4px 0}
+.hbar{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;min-height:28px}
+.hbar .track{display:flex;align-items:center;gap:8px}
+.hbar .track i{display:block;height:16px;border-radius:0 4px 4px 0}
+.range{position:relative;height:56px;margin:8px 0 4px}
+.range .axis{position:absolute;left:0;right:0;top:28px;height:2px;background:var(--grid)}
+.range .band{position:absolute;top:20px;height:16px;background:#CCE0FF;border-radius:3px}
+.range .walk{position:absolute;top:12px;width:2px;height:32px;background:var(--text-subtle)}
+.range .dot{position:absolute;top:20px;width:16px;height:16px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px #fff;transform:translateX(-8px)}
+.range .tick{position:absolute;top:42px;font-size:11px;color:var(--text-subtlest);transform:translateX(-50%);white-space:nowrap}
+.range .tick:first-of-type{transform:none} .range .tick:last-of-type{transform:translateX(-100%)}
+.range .lab{position:absolute;top:-6px;font-size:11px;color:var(--text-subtle);transform:translateX(-50%);white-space:nowrap}
+#tip{position:fixed;pointer-events:none;background:var(--text-subtle);color:#fff;font-size:12px;line-height:16px;padding:4px 8px;border-radius:3px;max-width:260px;z-index:50;display:none}
+
+/* timeline */
+.tl{display:flex;flex-direction:column}
+.tl .row{position:relative;padding-left:20px}
+.tl .row::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--border)}
+.tl .row::after{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px #fff}
+.tl .row:first-child::before{top:16px} .tl .row:last-child::before{bottom:auto;height:16px}
+
+/* modal + flag */
+dialog{border:0;border-radius:8px;padding:0;max-width:480px;width:calc(100% - 32px);box-shadow:var(--shadow-overlay);color:var(--text)}
+dialog::backdrop{background:#091E427D}
+dialog .mh{padding:20px 24px 8px;display:flex;align-items:center;gap:8px}
+dialog .mh h2{font-size:20px;line-height:24px;font-weight:600}
+dialog .mb{padding:4px 24px 8px;display:flex;flex-direction:column;gap:12px}
+dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.quote{background:var(--sunken);border-left:2px solid var(--border-input);padding:8px 12px;font-size:13px;color:var(--text-subtle)}
+.flag{position:fixed;left:24px;bottom:24px;display:flex;gap:12px;align-items:flex-start;width:min(360px,calc(100% - 32px));background:var(--surface);box-shadow:var(--shadow-overlay);border-radius:4px;padding:16px;z-index:40;transform:translateY(16px);opacity:0;pointer-events:none;transition:all .2s}
+.flag.show{transform:none;opacity:1}
+.flag .ms{color:var(--success);font-variation-settings:"FILL" 1}
 
 /* ---------- mobile ---------- */
 @media all{
   .app{display:block}
-  .drawer,.top{display:none}
-  .mobilebar{display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;background:var(--page);z-index:5}
-  .mobilebar .brand{padding:0;font-size:20px}
-  .mobilebar .brand .dot{width:22px;height:22px}
-  .mobilebar .right{margin-left:auto;display:flex;align-items:center;gap:10px}
-  main{margin:0;border-radius:0;padding:12px 16px 104px;min-height:auto;background:var(--page)}
-  main .card{background:#fff}
-  main .card.blue{background:var(--blue)} main .card.bl{background:var(--blue-l)} main .card.rl{background:var(--red-l)} main .card.yl{background:var(--yel-l)} main .card.gl{background:var(--grn-l)}
-  h1{font-size:28px}
-  .g2,.g3{grid-template-columns:1fr}
-  .banner{flex-wrap:wrap}
-  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#F3F6FC;padding:10px 4px calc(10px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}
-  .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--ic);min-width:60px}
-  .bottomnav .pill{width:56px;height:32px;border-radius:16px;display:grid;place-items:center}
-  .bottomnav a.on{color:var(--ink);font-weight:700}
-  .bottomnav a.on .pill{background:var(--blue-on)}
-  .bottomnav a.on .ms{color:var(--blue-ink);font-variation-settings:"FILL" 1}
-  .toast{bottom:96px}
+  .topnav,.sidenav{display:none}
+  .mobilebar{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px 0 16px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:10}
+  .mobilebar .logo{min-width:0;flex:1}
+  main{padding:16px 16px 96px}
+  h1{font-size:20px;line-height:24px;margin-bottom:16px}
+  .crumb{display:none}
+  .g2,.g3,.g21{grid-template-columns:1fr}
+  .stat .v{font-size:24px;line-height:28px}
+  .tiles{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+  .tiles .card{padding:12px}
+  .tiles .stat .v{font-size:18px;line-height:22px}
+  .tiles .stat .k{font-size:11px;line-height:14px}
+  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}
+  .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:14px;font-weight:500;color:var(--text-subtle);min-width:60px;padding:4px 0;text-decoration:none}
+  .bottomnav a.on,.bottomnav a.on .ms{color:var(--brand)}
+  .bottomnav a.on .ms{font-variation-settings:"FILL" 1}
+  .flag{left:16px;bottom:80px}
+  .menu{right:-4px}
 }
 
-/* ---------- phone frame on wide screens ---------- */
-html{background:#E8EAED}
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--page);position:relative}
-.bottomnav{left:50% !important;right:auto !important;transform:translateX(-50%);width:100%;max-width:430px}
+/* phone frame on wide screens */
+html{background:#DCDFE4}
+.app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--sunken);position:relative}
+.bottomnav{left:50%!important;right:auto!important;transform:translateX(-50%);width:100%;max-width:420px}
+.flag{left:50%!important;transform:translate(-50%,16px);width:min(388px,calc(100% - 32px))}
+.flag.show{transform:translate(-50%,0)}
 @media (min-width:500px){
-  body{padding:24px 0;background:#E8EAED}
-  .app{border-radius:32px;overflow:clip;box-shadow:0 8px 40px rgba(0,0,0,.15);min-height:calc(100vh - 48px)}
-  .mobilebar{border-radius:32px 32px 0 0}
-  .bottomnav{bottom:24px;border-radius:0 0 32px 32px}
-  .toast{bottom:120px}
+  body{padding:24px 0;background:#DCDFE4}
+  .app{border-radius:28px;overflow:clip;box-shadow:var(--shadow-overlay);min-height:calc(100vh - 48px)}
+  .bottomnav{bottom:24px;border-radius:0 0 28px 28px}
+  .flag{bottom:104px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="drawer" id="drawer"></aside>
-  <div class="top">
-    <label class="search"><span class="ms">search</span><input id="q" placeholder="Search your plan, documents and people" aria-label="Search"></label>
-    <div class="right"><button class="ms" title="Reset prototype" id="resetBtn" style="background:none;border:0;cursor:pointer">restart_alt</button><span class="ms">help</span><span class="avatar">A</span></div>
-  </div>
-  <header class="mobilebar"><div class="brand"><span class="dot"></span>Antarāl</div><div class="right" id="mchip"></div><span class="avatar">A</span></header>
+  <header class="topnav">
+    <div class="logo"><i>A</i>Antarāl</div>
+    <label class="search"><span class="ms sm">search</span><input id="q" placeholder="Search" aria-label="Search"></label>
+    <div class="right"><div class="stage" id="stageD"></div><button class="iconbtn" title="Help" aria-label="Help"><span class="ms">help</span></button><span class="avatar">AR</span></div>
+  </header>
+  <nav class="sidenav" id="sidenav"></nav>
+  <header class="mobilebar"><div class="logo"><i>A</i>Antarāl</div><div class="stage" id="stageM"></div></header>
   <main id="view" tabindex="-1"></main>
   <nav class="bottomnav" id="bnav"></nav>
 </div>
 
-<dialog id="signDlg">
-  <h2>Don't sign yet</h2>
-  <p class="muted" style="font-size:14px;margin:0 0 16px">HR asked you to resign? Signing a resignation can't be undone.</p>
-  <div class="card rl" style="gap:8px">
-    <div class="row"><span class="ms" style="color:var(--red)">payments</span><span class="grow">Severance</span><span class="val" style="color:var(--red)">May be lost</span></div>
-    <div class="row"><span class="ms" style="color:var(--red)">shield</span><span class="grow">Job-loss insurance claim</span><span class="val" style="color:var(--red)">May not pay</span></div>
-    <div class="row"><span class="ms" style="color:var(--grn)">badge</span><span class="grow">Your CV story</span><span class="val" style="color:var(--grn)">You control it either way</span></div>
+<dialog id="signDlg" aria-labelledby="signT">
+  <div class="mh"><span class="ms fill" style="color:var(--danger)">error</span><h2 id="signT">Don't sign yet</h2></div>
+  <div class="mb">
+    <div class="list">
+      <div class="row"><span class="grow">Severance</span><span class="loz bad">May be lost</span></div>
+      <div class="row"><span class="grow">Insurance claim</span><span class="loz bad">May not pay</span></div>
+    </div>
+    <div class="b" style="font-size:12px;color:var(--text-subtle)">Ask for 48 hours, in writing</div>
+    <div class="quote" id="tmpl">Dear Neha, before I sign anything, I'd like 48 hours and the full exit terms (notice, severance, F&amp;F, health cover) in writing.</div>
   </div>
-  <p class="lbl" style="margin:16px 0 8px">Ask for 48 hours, in writing</p>
-  <div class="quote" id="tmpl">Dear Neha, thank you for letting me know. Before I sign anything, I'd like 48 hours and the full terms of my exit (notice, severance, F&amp;F and health cover) in writing.</div>
-  <div class="btns" style="margin-top:16px">
-    <button class="btn out" data-act="copy"><span class="ms">content_copy</span>Copy email</button>
-    <button class="btn red" data-act="lawyer"><span class="ms">gavel</span>Request lawyer callback</button>
-    <button class="btn out" data-act="close" style="margin-left:auto">Close</button>
-  </div>
-  <p class="muted" style="margin:12px 0 0">Lawyer callbacks usually arrive within 4 hours and are free in layoff mode.</p>
+  <div class="mf"><button class="btn subtle" data-act="close">Close</button><button class="btn" data-act="copy"><span class="ms">content_copy</span>Copy email</button><button class="btn primary" data-act="lawyer">Call a lawyer</button></div>
 </dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="flag" id="flag" role="status" aria-live="polite"><span class="ms">check_circle</span><div id="flagT"></div></div>
+<div id="tip" role="tooltip"></div>
 
 <script>
 /* ---------------- state ---------------- */
 const DEFAULT = {
-  mode:'calm',                 // calm | layoff | back
-  fixes:[false,false,false],   // fire-drill quick fixes
+  mode:'calm',
+  fixes:[false,false,false],
   checklist:[true,true,true,false,false,false],
   money:{savings:320000, ff:140000, pf:210000, monthly:160000},
-  cuts:{gym:false, ott:false},
+  cuts:{sip:false, gym:false, ott:false},
   signed:false, referral:false, callback:false,
-  offer:18,
-  hideSalary:true,
-  promises:[{t:'18 Nov, 4:12 pm', x:'Neha (HR) said on the call that severance would match others in the batch.'}],
+  offer:18, hideSalary:true,
+  promises:[{t:'18 Nov, 4:12 pm', x:'Neha (HR): severance will match the batch.'}],
   pledge:{god:true, call:true, ref:false},
   outcome:false
 };
-const KEY='antaral-prototype-v1';
+const KEY='antaral-ads-mobile-v1';
 let S;
-try{ S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){ S = structuredClone(DEFAULT); }
+try{ S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); S.cuts=Object.assign({},DEFAULT.cuts,S.cuts); }catch(e){ S = structuredClone(DEFAULT); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* ---------------- helpers ---------------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L = n => '₹' + (n/100000).toFixed(1).replace(/\.0$/,'') + ' L';
+const INR = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const ic = (n, cls='', style='') => `<span class="ms ${cls}" style="${style}">${n}</span>`;
-const chip = (t, c) => `<span class="chip ${c}">${t}</span>`;
-const bar = (pct, col) => `<div class="bar"><i style="width:${Math.max(3,Math.min(100,pct))}%;${col?'background:'+col:''}"></i></div>`;
-const av = (t, bg, fg='#fff', size=40) => `<span class="av" style="background:${bg};color:${fg};width:${size}px;height:${size}px;font-size:${size*.4}px">${t}</span>`;
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+const loz = (t, c='') => `<span class="loz ${c}">${t}</span>`;
+const prog = (pct, c='') => `<div class="prog ${c}"><i style="width:${Math.max(2,Math.min(100,pct))}%"></i></div>`;
+const av = (t, bg, size=32) => `<span class="av" style="background:${bg};width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px">${t}</span>`;
+const info = t => `<span class="ms sm info" tabindex="0" data-tip="${esc(t)}">info</span>`;
+const fmtD = (d,o={day:'numeric',month:'short'}) => d.toLocaleDateString('en-IN',o);
+function toast(msg){ $('#flagT').textContent=msg; const f=$('#flag'); f.classList.add('show'); clearTimeout(f._h); f._h=setTimeout(()=>f.classList.remove('show'),2800); }
 
-function runway(){
-  const m=S.money, cut=(S.cuts.gym?2500:0)+(S.cuts.ott?650:0);
-  const monthly=Math.max(1,m.monthly-cut), pot=m.savings+m.ff+m.pf;
-  const months=pot/monthly;
+const CUTS=[['sip','Pause SIP',15000,'savings'],['gym','Pause gym',2500,'fitness_center'],['ott','Share one streaming plan',650,'live_tv']];
+const cutSum = () => CUTS.reduce((a,[k,,v])=>a+(S.cuts[k]?v:0),0);
+const pot = () => S.money.savings+S.money.ff+S.money.pf;
+function runway(cut=cutSum()){
+  const monthly=Math.max(1,S.money.monthly-cut), months=pot()/monthly;
   const d=new Date(); d.setDate(d.getDate()+Math.round(months*30.44));
-  return {months, pot, monthly, date:d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+  return {months, monthly, date:fmtD(d,{day:'numeric',month:'short',year:'numeric'}), short:fmtD(d)};
 }
-function daysGained(amount){ const m=S.money, pot=m.savings+m.ff+m.pf; return Math.round((pot/(m.monthly-amount) - pot/m.monthly)*30.44); }
+const daysGained = amt => Math.round((pot()/Math.max(1,S.money.monthly-amt) - pot()/S.money.monthly)*30.44);
 
 /* ---------------- shell ---------------- */
 const NAV=[['home','Home','home'],['money','Money','account_balance_wallet'],['people','People','group'],['plan','Plan','explore'],['vault','Vault','lock'],['family','Family','family_restroom']];
-function modeChip(){ return S.mode==='calm'?chip('Calm mode','c-g'):S.mode==='layoff'?chip('Layoff mode · Day 3','c-r'):chip('Back at work','c-b'); }
-function renderShell(route){
-  const act = S.mode==='calm' ? `<button class="action calm" data-act="laidoff">${ic('campaign')}I've been laid off</button>`
-            : S.mode==='layoff' ? `<button class="action layoff" data-act="sign">${ic('front_hand')}Don't sign yet</button>`
-            : `<button class="action back" data-act="calm">${ic('spa')}Back to calm mode</button>`;
-  $('#drawer').innerHTML = `<div class="brand"><span class="dot"></span>Antarāl</div><div class="mode">${modeChip()}</div>${act}
-    ${NAV.map(([k,l,i])=>`<a class="navi ${route===k?'on':''}" href="#/${k}">${ic(i)}${l}</a>`).join('')}
-    <div class="foot">Service design prototype · data is fictional and stays in your browser.</div>`;
-  $('#bnav').innerHTML = NAV.filter(n=>n[0]!=='family').map(([k,l,i])=>`<a class="${route===k||(route==='family'&&k==='vault')?'on':''}" href="#/${k}"><span class="pill">${ic(i)}</span>${l}</a>`).join('');
-  $('#mchip').innerHTML = modeChip();
+const STAGES=[['calm','Before','Calm',''],['layoff','During','Layoff','bad'],['back','After','Back at work','ok']];
+function stageBtn(){
+  const cur=STAGES.find(s=>s[0]===S.mode);
+  return `<button class="stagebtn" data-act="stage" aria-haspopup="menu" title="Change stage">${loz(cur[2],cur[3])}${ic('expand_more','sm')}</button>
+  <div class="menu" role="menu"><div class="h">Jump to a stage</div>
+  ${STAGES.map(([k,a,b,c])=>`<button role="menuitem" class="${S.mode===k?'on':''}" data-act="${k==='calm'?'calm':k==='layoff'?'laidoff':'accept'}"><span class="grow" style="flex:1">${a}</span>${loz(b,c)}</button>`).join('')}
+  <hr><button role="menuitem" data-act="reset">${ic('restart_alt','sm')}Reset prototype</button></div>`;
 }
+function renderShell(route){
+  const on = k => route===k;
+  $('#sidenav').innerHTML = `<div class="h">Your plan</div>${NAV.map(([k,l,i])=>`<a class="navi ${on(k)?'on':''}" href="#/${k}">${ic(i)}${l}</a>`).join('')}
+    <div class="foot">Prototype · fictional data, stored only in this browser.</div>`;
+  $('#bnav').innerHTML = NAV.filter(n=>n[0]!=='family').map(([k,l,i])=>`<a class="${on(k)||(route==='family'&&k==='vault')?'on':''}" href="#/${k}">${ic(i)}${l}</a>`).join('');
+  $('#stageD').innerHTML = stageBtn(); $('#stageM').innerHTML = stageBtn();
+}
+const page = (crumb,title,body) => `<div class="crumb">Antarāl / ${crumb}</div><h1>${title}</h1>${body}`;
+const tile = (k,v,s,extra='') => `<div class="card stat"><span class="k">${k}</span><span class="v">${v}</span>${s?`<span class="s">${s}</span>`:''}${extra}</div>`;
 
 /* ---------------- views ---------------- */
 function viewCalm(){
-  const score = 7 + S.fixes.filter(Boolean).length;
-  const fixes=[['description','Save last 3 payslips to Vault','2 min'],['health_and_safety','Check when health cover ends','1 min'],['school','Add a skill to your someday list','3 min']];
-  return `<h1>Good morning, Arjun</h1><p class="sub">Product designer at Finlo · everything is calm</p>
+  const done=S.fixes.filter(Boolean).length, score=7+done;
+  const fixes=['Save last 3 payslips','Check when health cover ends','Add one skill to learn'];
+  return page('Home','Good morning, Arjun',`
+  <div class="grid g3 tiles" style="margin-bottom:16px">
+    ${tile('Readiness',`${score}/10`,'',prog(score*10, score===10?'ok':''))}
+    ${tile('Safety fund','₹42,000','+₹3,000 / month')}
+    ${tile('Hot skill','UX research','Hiring ↑ 18%')}
+  </div>
   <div class="grid g2"><div class="col">
-    <div class="card bl"><span class="lbl" style="color:var(--blue)">Yearly fire drill</span><span class="big" style="color:var(--blue)">${score} / 10</span>
-      <b style="font-weight:500">${score===10?'All done. See you next appraisal season.':`${3-S.fixes.filter(Boolean).length} quick fixes before appraisal season`}</b>
-      ${fixes.map(([i,t,m],n)=>`<label class="check ${S.fixes[n]?'done':''}"><input type="checkbox" data-fix="${n}" ${S.fixes[n]?'checked':''}>${ic(S.fixes[n]?'check_circle':i)}<span class="t grow">${t}</span>${chip(m,'c-w')}</label>`).join('')}
-    </div>
-    <div class="card"><div class="row">${ic('radar')}<b class="grow" style="font-weight:500">Employer radar · Finlo</b>${chip('2 signals','c-y')}</div>
-      <span class="muted" style="font-size:14px">Two members reported delayed salaries this month. Prepare, don't panic: save your documents while you still have access.</span>
-      <div><a class="btn out" href="#/vault">Open prepare mode</a></div></div>
+    <div class="card"><div class="hd"><h2>Quick fixes</h2><span class="sub">${3-done} left</span></div>
+      <div>${fixes.map((t,n)=>`<label class="check ${S.fixes[n]?'done':''}"><input type="checkbox" data-fix="${n}" ${S.fixes[n]?'checked':''}><span class="box"></span><span class="t">${t}</span></label>`).join('')}</div></div>
+    <div class="msg warn">${ic('warning')}<div><div class="t">2 salary-delay reports at Finlo</div><div class="a"><a href="#/vault">Save your documents</a></div></div></div>
   </div><div class="col">
-    <div class="grid g2"><div class="card gl"><span class="lbl" style="color:var(--grn)">Contingency fund</span><span class="mid" style="font-size:30px">₹42,000</span><span class="muted">+₹3,000 a month, automatically</span></div>
-      <div class="card yl"><span class="lbl" style="color:var(--yel)">Skill forecast</span><span class="mid">UX research</span><span class="muted">Hiring up 18% in Bengaluru</span></div></div>
-    <div class="card"><span class="lbl">Your exit terms · saved on offer day</span>
-      <div class="row">${ic('event')}<span class="grow">Notice period · 60 days</span>${chip('Matches benchmark','c-g')}</div>
-      <div class="row">${ic('health_and_safety')}<span class="grow">Health cover after exit</span>${chip('In writing','c-g')}</div>
-      <div class="row">${ic('payments')}<span class="grow">Severance</span>${chip('Below benchmark','c-y')}</div></div>
-    <a class="card link" href="#/people"><div class="row">${av('M','var(--grn-b)')}<div class="grow"><b style="font-weight:500">Meera · your godparent</b><div class="muted">Design lead · checks in once a year · next in January</div></div>${ic('chevron_right')}</div></a>
-    <button class="btn red block" data-act="laidoff">${ic('campaign')}I've been laid off</button>
-  </div></div>`;
+    <div class="card"><div class="hd"><h2>Exit terms</h2>${info('Saved on the day you joined, so you know your rights before anything happens.')}</div>
+      <div class="list">
+        <div class="row"><span class="grow">Notice · 60 days</span>${loz('Fair','ok')}</div>
+        <div class="row"><span class="grow">Health cover after exit</span>${loz('In writing','ok')}</div>
+        <div class="row"><span class="grow">Severance</span>${loz('Low','warn')}</div></div></div>
+    <a class="card" href="#/people" style="text-decoration:none;color:inherit"><div class="row">${av('M','var(--success)')}<div class="grow"><div class="b">Meera · godparent</div><div class="sub">Next check-in · January</div></div>${ic('chevron_right')}</div></a>
+    <div class="card"><div class="row"><span class="grow b">Just been laid off?</span><button class="btn danger" data-act="laidoff">Start layoff mode</button></div></div>
+  </div></div>`);
 }
 function viewLayoff(){
-  const r=runway(); const done=S.checklist.filter(Boolean).length;
-  const items=['Don\'t sign anything','Enter 3 numbers for your runway','Save payslips and offer letter','Ask HR for terms in writing','Check when health cover ends','Tell one person you trust'];
-  return `<h1>Hi Arjun</h1><p class="sub">Day 3 since your layoff · you're not alone</p>
-  <div class="banner">${ic('front_hand')}<div style="flex:1;min-width:220px"><b>Asked to resign? Don't sign anything yet.</b><div style="font-size:13px">Signing can cost you severance and a job-loss insurance claim. You can ask for 48 hours and the terms in writing.</div></div>
-    <div class="btns"><button class="btn out" style="color:var(--red)" data-act="sign">What signing changes</button><button class="btn red" data-act="lawyer">${S.callback?'Callback requested':'Lawyer callback'}</button></div></div>
-  <div class="grid g3"><div class="col">
-    <a class="card blue link" href="#/money"><span class="lbl">Your runway</span><span class="big">${r.months.toFixed(1)} months</span><span style="font-size:14px;color:#E8F0FE">Your money lasts until ${r.date}</span>${bar(Math.min(100,r.months/6*100))}</a>
-    <a class="card link" href="#/money"><span class="lbl">Next decisions</span>
-      <div class="row">${ic('receipt_long')}<span class="grow">Check your F&amp;F</span>${chip('Due Fri','c-r')}</div>
-      <div class="row">${ic('savings')}<span class="grow">Gratuity due</span><span class="muted">19 Dec</span></div>
-      <div class="row">${ic('alt_route')}<span class="grow">Choose a direction</span><span class="muted">2 Jan</span></div></a>
+  const r=runway(), done=S.checklist.filter(Boolean).length;
+  const items=['Don\'t sign anything','Enter your 3 money numbers','Save payslips & offer letter','Ask HR for terms in writing','Check when health cover ends','Tell one person you trust'];
+  const next=S.checklist.indexOf(false);
+  return page('Home','Day 3 · one step at a time',`
+  <div class="msg err" style="margin-bottom:16px">${ic('error')}<div><div class="t">Asked to resign? Don't sign yet.</div><div class="a"><button data-act="sign">What signing changes</button><button data-act="lawyer">${S.callback?'Lawyer callback requested':'Call a lawyer'}</button></div></div></div>
+  <div class="grid g3 tiles" style="margin-bottom:16px">
+    <a class="card stat" href="#/money" style="text-decoration:none;color:inherit"><span class="k">Runway</span><span class="v">${r.months.toFixed(1)} mo</span><span class="s">Until ${r.short}</span></a>
+    ${tile('First 48 hours',`${done}/6`,'',prog(done/6*100, done===6?'ok':''))}
+    <a class="card stat" href="#/people" style="text-decoration:none;color:inherit"><span class="k">Batch query</span><span class="v">${S.signed?15:14}/23</span><span class="s">Signed</span></a>
+  </div>
+  <div class="grid g2"><div class="col">
+    <div class="card"><div class="hd"><h2>Up next</h2></div>
+      ${next<0?`<div class="msg ok">${ic('check_circle')}<div class="t">All 6 done. Rest tonight.</div></div>`
+      :`<div class="row"><span class="grow b" style="font-size:16px">${items[next]}</span><button class="btn primary" data-act="nextdone">Done</button></div>`}
+      <details><summary>All steps ${ic('expand_more','sm')}</summary><div>${items.map((t,n)=>`<label class="check ${S.checklist[n]?'done':''}"><input type="checkbox" data-chk="${n}" ${S.checklist[n]?'checked':''}><span class="box"></span><span class="t">${t}</span></label>`).join('')}</div></details></div>
+    <div class="card"><div class="hd"><h2>Dues</h2><a href="#/money">Details</a></div><div class="list">
+      <div class="row"><span class="grow">Final salary</span>${loz('Paid','ok')}</div>
+      <div class="row"><span class="grow">Leave encashment</span>${loz('Overdue','bad')}</div>
+      <div class="row"><span class="grow">Gratuity · 19 Dec</span>${loz('Pending','warn')}</div></div></div>
   </div><div class="col">
-    <div class="card"><div class="row"><b class="grow" style="font-weight:500">Your first 48 hours</b><span style="color:var(--blue);font-weight:500">${done} of 6</span></div>${bar(done/6*100)}
-      ${items.map((t,n)=>`<label class="check ${S.checklist[n]?'done':''}"><input type="checkbox" data-chk="${n}" ${S.checklist[n]?'checked':''}>${ic(S.checklist[n]?'check_circle':'radio_button_unchecked')}<span class="t">${t}</span></label>`).join('')}
-    </div>
-  </div><div class="col">
-    <a class="card gl link" href="#/people"><div class="row">${av('M','var(--grn-b)')}<div><b style="font-weight:500">Meera calls at 7 pm</b><div class="muted">Your godparent · laid off in 2024</div></div></div></a>
-    <a class="card link" href="#/people"><div class="row">${ic('groups')}<b class="grow" style="font-weight:500">Finlo batch pod</b><span class="muted">23 members</span></div><span class="muted">Joint query to HR: ${S.signed?15:14} of 23 signed</span>${bar((S.signed?15:14)/23*100)}</a>
-    <a class="card link" href="#/money"><span class="lbl">Dues</span><div class="row"><span class="grow">Final salary</span>${chip('Paid','c-g')}</div><div class="row"><span class="grow">Leave encashment</span>${chip('Overdue','c-r')}</div><div class="row"><span class="grow">Gratuity</span>${chip('Pending','c-y')}</div></a>
-  </div></div>`;
+    <a class="card" href="#/people" style="text-decoration:none;color:inherit"><div class="row">${av('M','var(--success)',40)}<div class="grow"><div class="b">Meera calls at 7 pm</div><div class="sub">Godparent · laid off in 2024</div></div>${ic('chevron_right')}</div></a>
+    <a class="card" href="#/family" style="text-decoration:none;color:inherit"><div class="row">${ic('family_restroom')}<span class="grow b">Brief your family</span>${ic('chevron_right')}</div></a>
+  </div></div>`);
 }
 function viewBack(){
-  const p=S.pledge;
-  const tl=[['front_hand','var(--red)','Laid off · didn\'t sign the resignation','18 Nov'],['groups','var(--blue)','Batch query · package raised by a month','22 Nov'],['family_restroom','var(--grn)','Family brief shared · EMIs covered','2 Dec'],['design_services','var(--yel)','Batch studio project starts','15 Dec'],['handshake','var(--blue)','Offer negotiated at Zeta','3 Feb']];
-  const pr=(k,i,t)=>`<div class="row">${ic(i)}<span class="grow">${t}</span><button class="toggle ${p[k]?'on':''}" data-pledge="${k}" aria-label="${t}"></button></div>`;
-  return `<h1>Welcome back, Arjun</h1><p class="sub">Week 11 · Senior product designer at Zeta</p>
+  const p=S.pledge, credits=2+2*Object.values(p).filter(Boolean).length;
+  const tl=[['Didn\'t sign the resignation','18 Nov'],['Batch query won +1 month','22 Nov'],['Family brief shared','2 Dec'],['Studio project started','15 Dec'],['Offer negotiated at Zeta','3 Feb']];
+  const pr=(k,t)=>`<div class="row"><span class="grow">${t}</span><button class="toggle ${p[k]?'on':''}" data-pledge="${k}" aria-label="${t}" aria-pressed="${!!p[k]}"></button></div>`;
+  return page('Home','Welcome back, Arjun',`
+  <div class="grid g3 tiles" style="margin-bottom:16px">
+    ${tile('Time between jobs','11 weeks','')}${tile('New salary',L(S.offer*100000),'+9% after asking')}${tile('Missed EMIs','0','')}
+  </div>
   <div class="grid g2"><div class="col">
-    <div class="card gl"><span class="lbl" style="color:var(--grn)">You made it</span><span class="big">11 weeks · ${L(S.offer*100000)}</span><b style="font-weight:500">No missed EMI · offer negotiated up from the first number</b></div>
-    <div class="card timeline"><span class="lbl">Your journey</span>${tl.map(([i,c,t,d])=>`<div class="row">${ic(i,'','color:'+c)}<span class="grow">${t}</span><span class="muted">${d}</span></div>`).join('')}</div>
+    <div class="card"><div class="hd"><h2>Your journey</h2></div><div class="tl">${tl.map(([t,d])=>`<div class="row"><span class="grow">${t}</span><span class="right-t">${d}</span></div>`).join('')}</div></div>
   </div><div class="col">
-    <div class="card"><div class="row">${ic('insights')}<b class="grow" style="font-weight:500">Record your outcome</b>${S.outcome?chip('Done','c-g'):`<button class="btn" data-act="outcome">Record (2 min)</button>`}</div><span class="muted">Your numbers help the next 23 people in your batch.</span></div>
-    <div class="card bl"><span class="lbl" style="color:var(--blue)">Pass it forward</span>${pr('god','volunteer_activism','Become a godparent')}${pr('call','call','One 20-min call a month')}${pr('ref','person_add','Refer someone to Zeta')}
-      <div class="row">${ic('stars')}<span class="grow">Credits earned</span><b style="color:var(--blue);font-size:18px;font-weight:500">${2+2*Object.values(p).filter(Boolean).length}</b></div></div>
-    <button class="btn block" data-act="calm">Back to calm mode</button>
-  </div></div>`;
+    <div class="card"><div class="hd"><h2>Pass it forward</h2>${loz(credits+' credits','new')}</div><div class="list">${pr('god','Become a godparent')}${pr('call','One 20-min call a month')}${pr('ref','Refer someone to Zeta')}</div></div>
+    <div class="card"><div class="row"><span class="grow"><span class="b">Share your outcome</span><div class="sub">Helps your 23-person batch</div></span>${S.outcome?loz('Shared','ok'):`<button class="btn primary" data-act="outcome">Share · 2 min</button>`}</div></div>
+    <button class="btn subtle" data-act="calm">Back to calm mode</button>
+  </div></div>`);
 }
 function viewMoney(){
-  const r=runway(), m=S.money;
+  const r=runway(), m=S.money, P=pot();
   const f=(k,l)=>`<div class="field"><label for="m-${k}">${l}</label><input id="m-${k}" type="number" min="0" step="1000" value="${m[k]}" data-money="${k}"></div>`;
-  return `<h1>Money</h1><p class="sub">Runway, package and dues · edit the numbers to see your runway change</p>
-  <div class="grid g2"><div class="col">
-    <div class="card blue"><span class="lbl">Your runway</span><span class="big" id="rw-m">${r.months.toFixed(1)} months</span><span style="font-size:14px;color:#E8F0FE" id="rw-d">Your money lasts until ${r.date}</span>${bar(Math.min(100,r.months/6*100))}</div>
-    <div class="card"><span class="lbl">What it's built from (₹)</span><div class="fields">${f('savings','Savings')}${f('ff','F&F expected')}</div><div class="fields">${f('pf','PF available now (75%)')}${f('monthly','Monthly costs incl. EMI')}</div>
-      <span class="muted">PF rule: 75% can be withdrawn right away; the rest after 12 months without a job.</span></div>
-    <div class="card gl"><span class="lbl" style="color:var(--grn)">Cuts that buy time</span>
-      <div class="row">${ic('fitness_center')}<span class="grow">Pause gym membership (₹2,500)</span><span style="color:var(--grn);font-weight:500">+${daysGained(2500)} days</span><button class="toggle ${S.cuts.gym?'on':''}" data-cut="gym" aria-label="Pause gym"></button></div>
-      <div class="row">${ic('live_tv')}<span class="grow">Share one streaming plan (₹650)</span><span style="color:var(--grn);font-weight:500">+${daysGained(650)} days</span><button class="toggle ${S.cuts.ott?'on':''}" data-cut="ott" aria-label="Share streaming plan"></button></div></div>
+  const segs=[['Savings',m.savings,'var(--c1)'],['F&F',m.ff,'var(--c2)'],['PF (75%)',m.pf,'var(--c3)']];
+  return page('Money','Money',`
+  <div class="grid g21"><div class="col">
+    <div class="card"><div class="hd"><h2>Runway</h2><span class="loz ${r.months<3?'bad':r.months<6?'warn':'ok'}">${r.months.toFixed(1)} months</span></div>
+      <div class="sub" style="margin-top:-6px">Money lasts until <b style="color:var(--text)">${r.date}</b></div>
+      ${cutSum()?`<div class="legend"><span><i class="line" style="background:var(--c1)"></i>With cuts</span><span><i class="line" style="background:var(--c-neutral)"></i>Without cuts</span></div>`:''}
+      <div class="chart" id="runwayChart" style="height:200px"></div>
+      <div class="list">${CUTS.map(([k,l,v,i])=>`<div class="row">${ic(i)}<span class="grow">${l} <span class="sub">${INR(v)}</span></span><span class="right-t">+${daysGained(v)} day${daysGained(v)===1?'':'s'}</span><button class="toggle ${S.cuts[k]?'on':''}" data-cut="${k}" aria-label="${l}" aria-pressed="${S.cuts[k]}"></button></div>`).join('')}</div></div>
+    <div class="card"><div class="hd"><h2>Severance vs your batch</h2>${loz('1 month short','bad')}</div>
+      <div class="hbar"><span>You</span><div class="track"><i style="width:${2/3*80}%;background:var(--c1)"></i><span class="b">2 mo</span></div></div>
+      <div class="hbar"><span class="sub" style="font-size:14px">Batch median</span><div class="track"><i style="width:80%;background:var(--c-neutral)"></i><span class="b">3 mo</span></div></div>
+      <div><a class="btn primary" href="#/people">Join batch query</a></div></div>
   </div><div class="col">
-    <div class="card"><span class="lbl">Severance vs your batch · 23 people</span>
-      <div class="row"><span class="grow">You</span><b style="font-weight:500">2 months</b></div>${bar(66,'var(--red)')}
-      <div class="row"><span class="grow">Batch median</span><b style="font-weight:500">3 months</b></div>${bar(100)}
-      <b style="color:var(--red);font-weight:500">You got one month less than others in your batch.</b></div>
-    <div class="card"><span class="lbl">Dues tracker</span>
-      <div class="row">${ic('payments')}<span class="grow">Final salary · due 21 Nov</span>${chip('Paid','c-g')}</div>
-      <div class="row">${ic('event_busy')}<span class="grow">Leave encashment · due 21 Nov</span>${chip('Overdue','c-r')}</div>
-      <div class="row">${ic('savings')}<span class="grow">Gratuity · due 19 Dec</span>${chip('Pending','c-y')}</div>
-      <div class="row">${ic('account_balance')}<span class="grow">PF · 75% available now</span>${chip('Claimed','c-b')}</div>
-      <span class="muted">Under the Code on Wages, F&amp;F wages are due within 2 working days of your last day; gratuity within 30 days.</span>
-      <div class="btns"><a class="btn" href="#/people">Join batch query</a><button class="btn out" data-act="duesletter">Overdue-dues letter</button></div></div>
-    <div class="card"><span class="lbl">Decision calendar</span>
-      <div class="row">${ic('event')}<span class="grow">Fri · Check your F&amp;F</span>${chip('This week','c-r')}</div>
-      <div class="row">${ic('event')}<span class="grow">19 Dec · Gratuity due</span></div>
-      <div class="row">${ic('event')}<span class="grow">2 Jan · Pivot or not?</span></div>
-      <div class="row">${ic('event')}<span class="grow">6 weeks before runway ends · offer floor shifts</span></div></div>
-  </div></div>`;
+    <div class="card"><div class="hd"><h2>Your money</h2><span class="b">${L(P)}</span></div>
+      <div class="stack">${segs.map(([l,v,c])=>`<i style="flex:${Math.max(v,1)};background:${c}" data-tip="${l}: ${INR(v)} · ${Math.round(v/P*100)}%"></i>`).join('')}</div>
+      <div class="legend" style="flex-direction:column;gap:6px">${segs.map(([l,v,c])=>`<span style="justify-content:space-between;width:100%"><span style="display:inline-flex;gap:6px;align-items:center"><i style="background:${c}"></i>${l}</span><b style="color:var(--text);font-weight:600">${L(v)}</b></span>`).join('')}</div>
+      <div class="row" style="border-top:1px solid var(--border)"><span class="grow">Spend / month</span><b>${L(m.monthly)}</b></div>
+      <details><summary>Edit numbers ${ic('expand_more','sm')}</summary><div>${f('savings','Savings')}${f('ff','F&F expected')}${f('pf','PF available now')}${f('monthly','Monthly spend incl. EMI')}</div></details></div>
+    <div class="card"><div class="hd"><h2>Dues</h2>${info('Code on Wages: final wages within 2 working days of your last day; gratuity within 30 days.')}</div><div class="list">
+      <div class="row"><span class="grow">Final salary</span>${loz('Paid','ok')}</div>
+      <div class="row"><span class="grow">Leave encashment</span>${loz('Overdue','bad')}</div>
+      <div class="row"><span class="grow">Gratuity · 19 Dec</span>${loz('Pending','warn')}</div>
+      <div class="row"><span class="grow">PF · 75%</span>${loz('Claimed','info')}</div></div>
+      <div><button class="btn" data-act="duesletter">Draft dues letter</button></div></div>
+  </div></div>`);
 }
 function viewPeople(){
   const n=S.signed?15:14;
-  const msg=(i,c,fg,name,t)=>`<div class="card"><div class="row">${av(i,c,fg,32)}<b style="font-weight:500">${name}</b></div><span>${t}</span></div>`;
-  return `<h1>People</h1><p class="sub">You don't have to do this alone</p>
+  const feed=[['R','var(--c1)','Riya','HR will review by Friday.'],['K','var(--c2)','Kabir','Got 2 months too. Signing.'],['S','var(--c3)','Sana','Client needs 3 designers for 6 weeks.']];
+  return page('People','People',`
   <div class="grid g2"><div class="col">
-    <div class="card gl"><div class="row">${av('M','var(--grn-b)','#fff',56)}<div class="grow"><b style="font-weight:500;font-size:18px">Meera · your godparent</b><div class="muted">Design lead · laid off in 2024 · same field</div></div></div>
-      <div class="row">${ic('call')}<span class="grow">Next call</span><b style="font-weight:500">Today, 7:00 pm</b></div>
-      <div class="btns"><button class="btn grn" data-act="call">${ic('call')}Call</button><button class="btn out" style="color:var(--grn)" data-act="msg">${ic('chat')}Message</button></div></div>
-    <div class="card"><div class="row">${av('K','var(--blue)','#fff',44)}<div class="grow"><b style="font-weight:500">Karan · one stage ahead</b><div class="muted">UX, laid off in August · now at Zeta</div></div>${chip('92% match','c-b')}</div></div>
-    <div class="card"><span class="lbl">Experts</span>
-      <div class="row">${ic('gavel')}<span class="grow">Labour lawyer</span><span class="muted">~4 h callback</span></div>
-      <div class="row">${ic('account_balance_wallet')}<span class="grow">Finance counsellor</span><span class="muted">First session free</span></div>
-      <div class="row">${ic('handshake')}<span class="grow">Negotiation coach</span><span class="muted">Pay after hire</span></div></div>
-    <div class="card bl"><div class="row">${ic('favorite','fill','color:var(--blue)')}<span>If you go quiet for 10 days, Meera will check in. If you're struggling, you can also call Tele-MANAS on 14416.</span></div></div>
+    <div class="card"><div class="row">${av('M','var(--success)',48)}<div class="grow"><div class="b" style="font-size:16px">Meera</div><div class="sub">Your godparent · design lead · laid off 2024</div></div></div>
+      <div class="row" style="border-top:1px solid var(--border)">${ic('call')}<span class="grow">Next call</span><b>Today, 7 pm</b></div>
+      <div class="btns"><button class="btn primary" data-act="call">${ic('call')}Call</button><button class="btn" data-act="msg">${ic('chat')}Message</button></div></div>
+    <div class="card"><div class="hd"><h2>Experts</h2></div><div class="list">
+      <div class="row">${ic('gavel')}<span class="grow">Labour lawyer</span><span class="right-t">~4 h reply</span></div>
+      <div class="row">${ic('account_balance_wallet')}<span class="grow">Money counsellor</span><span class="right-t">1st free</span></div>
+      <div class="row">${ic('handshake')}<span class="grow">Negotiation coach</span><span class="right-t">Pay after hire</span></div></div></div>
+    <div class="msg info">${ic('favorite')}<div>Feeling low? Tele-MANAS · <b>14416</b> (free, 24×7)</div></div>
   </div><div class="col">
-    <div class="card bl"><div class="row">${ic('groups')}<b class="grow" style="font-weight:500">Finlo batch · 18 Nov</b><span style="color:var(--blue);font-size:13px">23 verified</span></div>
-      <span>Joint query to HR: severance equal to the batch median (3 months) for all 23 members.</span>
-      <div class="row"><span class="grow">${n} of 23 signed</span><b style="color:var(--blue);font-weight:500">${Math.round(n/23*100)}%</b></div>${bar(n/23*100)}
-      <div><button class="btn" data-act="sign-query" ${S.signed?'disabled':''}>${S.signed?'Your name is added':'Add my name'}</button></div></div>
-    ${msg('R','var(--grn-b)','#fff','Riya','HR replied: they\'ll review by Friday.')}
-    ${msg('K','var(--red-b)','#fff','Kabir','Got 2 months too. Adding my name.')}
-    ${msg('S','var(--yel-b)','var(--ink)','Sana','An old client needs 3 designers for 6 weeks. Studio?')}
-    <span class="muted">Facts only, no managers named. Moderated by an Antarāl veteran.</span>
-  </div></div>`;
+    <div class="card"><div class="hd"><h2>Finlo batch</h2>${loz('23 verified','info')}</div>
+      <div><span class="b">Joint ask:</span> severance = batch median (3 months)</div>
+      <div class="row"><span class="grow">${n} of 23 signed</span><span class="right-t">${Math.round(n/23*100)}%</span></div>${prog(n/23*100)}
+      <div><button class="btn primary" data-act="sign-query" ${S.signed?'disabled':''}>${S.signed?'Name added':'Add my name'}</button></div></div>
+    <div class="card"><div class="hd"><h2>Batch feed</h2>${info('Facts only, no managers named. Moderated by an Antarāl veteran.')}</div><div class="list">
+      ${feed.map(([i,c,nm,t])=>`<div class="row" style="padding:6px 0;align-items:flex-start">${av(i,c,28)}<div class="grow"><div class="b">${nm}</div><div style="color:var(--text-subtle)">${t}</div></div></div>`).join('')}</div></div>
+  </div></div>`);
 }
 function viewPlan(){
-  const o=+S.offer, lo=19, hi=23, walk=19.5;
-  const pct=Math.max(2,Math.min(100,(o-15)/(25-15)*100));
-  const verdict = o<walk ? ['Below your walk-away line. Negotiate before you reply.','var(--red)'] : o<lo ? ['Above your walk-away line but below market. Worth one ask.','var(--yel)'] : ['Within the market range. A fair offer.','var(--grn)'];
-  return `<h1>Plan</h1><p class="sub">Path: UX research + keep earning</p>
-  <div class="grid g3"><div class="col">
-    <div class="card bl"><span class="lbl" style="color:var(--blue)">Skill forecast · Bengaluru</span>
-      <div class="row">${ic('trending_up','','color:var(--grn)')}<span class="grow">UX research</span><span style="color:var(--grn);font-size:13px">Hiring up 18%</span></div>
-      <div class="row">${ic('trending_flat')}<span class="grow">Motion design</span><span class="muted">Steady</span></div>
-      <div class="row">${ic('trending_down','','color:var(--red)')}<span class="grow">Visual design</span><span style="color:var(--red);font-size:13px">More cuts</span></div></div>
-    <div class="card"><span class="lbl">This week vs people like you</span>
-      <div class="row">${ic('call')}<span class="grow">Calls</span><span>4 · median 6</span></div>${bar(66,'var(--yel-b)')}
-      <div class="row">${ic('groups')}<span class="grow">Interviews</span><span>2 · median 2</span></div>${bar(100,'var(--grn-b)')}</div>
+  const o=+S.offer, lo=19, hi=23, walk=19.5, min=15, max=25;
+  const X=v=>Math.max(0,Math.min(100,(v-min)/(max-min)*100));
+  const v = o<walk ? ['Below walk-away','bad','Negotiate before you reply.'] : o<lo ? ['Below market','warn','Worth one ask.'] : o<=hi ? ['Fair offer','ok','Within the market range.'] : ['Above market','ok','Strong offer.'];
+  return page('Plan','Plan',`
+  <div class="grid g21"><div class="col">
+    <div class="card"><div class="hd"><h2>Offer check · Zeta</h2>${loz(v[0],v[1])}</div>
+      <div class="range" aria-label="Offer of ${o} lakh against market range ${lo} to ${hi} lakh and walk-away ${walk} lakh">
+        <div class="axis"></div>
+        <div class="band" style="left:${X(lo)}%;width:${X(hi)-X(lo)}%" data-tip="Market range · ₹${lo}–${hi} L (31 people like you)"></div>
+        <div class="walk" style="left:${X(walk)}%" data-tip="Your walk-away · ₹${walk} L"></div>
+        <span class="lab" style="left:${X(walk)}%">Walk-away</span>
+        <div class="dot" style="left:${X(o)}%" data-tip="Their offer · ₹${o} L"></div>
+        ${[15,20,25].map(t=>`<span class="tick" style="left:${X(t)}%">₹${t} L</span>`).join('')}
+      </div>
+      <div class="legend"><span><i style="background:#CCE0FF"></i>Market range</span><span><i style="background:var(--brand);border-radius:50%"></i>Their offer</span><span><i class="line" style="background:var(--text-subtle);width:2px;height:12px"></i>Walk-away</span></div>
+      <div class="row" style="border-top:1px solid var(--border);padding-top:8px;flex-wrap:wrap"><div class="field" style="flex:0 1 180px"><label for="offer">Their offer (₹ L / year)</label><input id="offer" type="number" min="5" max="60" step="0.5" value="${o}" data-offer></div><span class="grow">${v[2]}</span></div>
+      <div class="btns"><button class="btn primary" data-act="script">Get negotiation script</button><button class="btn" data-act="accept">Accept offer</button></div></div>
+    <div class="card"><div class="hd"><h2>Batch studio</h2>${loz('Active','ok')}</div>
+      <div class="row"><span class="grow">Kirana app redesign · 4 designers</span><b>₹2.4 L</b></div>${prog(50,'ok')}<span class="sub">Week 3 of 6</span></div>
   </div><div class="col">
-    <div class="card"><div class="row">${ic('design_services')}<b class="grow" style="font-weight:500">Batch studio</b>${chip('Active','c-g')}</div><span class="mid">Kirana app redesign</span><span class="muted">4 designers from your batch · 6 weeks · ₹2.4 L</span>${bar(50,'var(--grn-b)')}<span class="muted">Week 3 of 6</span></div>
-    <div class="card"><span class="lbl">Referrals</span><div class="row">${av('P','var(--yel-b)','var(--ink)',36)}<b style="font-weight:500">Priya · Antarāl veteran at Zeta</b></div>
-      <div><button class="btn out" data-act="referral" ${S.referral?'disabled':''}>${S.referral?'Referral requested':'Request referral'}</button></div></div>
-  </div><div class="col">
-    <div class="card rl"><div class="row">${ic('mail','','color:var(--red)')}<b style="color:var(--red);font-weight:500">New offer from Zeta</b></div></div>
-    <div class="card"><span class="lbl">Offer check · 31 people like you</span>
-      <div class="field"><label for="offer">Their offer (₹ lakh a year)</label><input id="offer" type="number" min="5" max="60" step="0.5" value="${o}" data-offer></div>
-      <div class="row"><span class="grow">Market range</span><b style="font-weight:500">₹${lo}–${hi} L</b></div>
-      <div class="row"><span class="grow">Your walk-away line</span><b style="font-weight:500;color:var(--blue)">₹${walk} L</b></div>
-      ${bar(pct,verdict[1])}<b style="font-weight:500;color:${verdict[1]}">${verdict[0]}</b>
-      <span class="muted">Your runway lets you wait about 6 more weeks. People like you who negotiated got a median of +9%.</span></div>
-    <div class="card"><span class="lbl">Exit terms check</span>
-      <div class="row"><span class="grow">Notice · 60 days</span>${chip('Matches','c-g')}</div>
-      <div class="row"><span class="grow">Severance clause</span>${chip('Missing','c-r')}</div>
-      <div class="row"><span class="grow">Health cover after exit</span>${chip('Included','c-g')}</div>
-      <span class="muted">Ask for the severance clause in writing before you sign.</span></div>
-    <div class="btns"><button class="btn" data-act="script">Negotiation script</button><button class="btn out" data-act="accept">Accept offer</button></div>
-  </div></div>`;
+    <div class="card"><div class="hd"><h2>Skills in demand</h2><span class="sub">Bengaluru</span></div><div class="list">
+      <div class="row"><span class="grow">UX research</span>${loz('↑ 18%','ok')}</div>
+      <div class="row"><span class="grow">Motion design</span>${loz('Steady')}</div>
+      <div class="row"><span class="grow">Visual design</span>${loz('↓ Cuts','bad')}</div></div></div>
+    <div class="card"><div class="hd"><h2>Referral</h2></div><div class="row">${av('P','var(--c2)')}<div class="grow"><div class="b">Priya</div><div class="sub">Veteran at Zeta</div></div></div>
+      <div><button class="btn" data-act="referral" ${S.referral?'disabled':''}>${S.referral?'Requested':'Request referral'}</button></div></div>
+  </div></div>`);
 }
 function viewVault(){
-  const docs=[['description','Offer letter','Saved','c-g'],['request_quote','Payslips (12)','Saved','c-g'],['receipt','Form 16','Saved','c-g'],['mail','Relieving letter','Pending','c-y'],['health_and_safety','Group health policy','Ends 18 Dec','c-r']];
-  return `<h1>Vault</h1><p class="sub">Encrypted · only you can see this unless you share it</p>
+  const docs=[['Offer letter','Saved','ok'],['Payslips (12)','Saved','ok'],['Form 16','Saved','ok'],['Relieving letter','Pending','warn']];
+  return page('Vault','Vault',`
   <div class="grid g2"><div class="col">
-    <div class="card"><span class="lbl">Documents</span>${docs.map(([i,t,s,c])=>`<div class="row">${ic(i)}<span class="grow">${t}</span>${chip(s,c)}</div>`).join('')}</div>
-    <div class="card gl"><div class="row">${ic('health_and_safety','','color:var(--grn)')}<b style="font-weight:500">Port your health cover before 18 Dec</b></div><span class="muted">Keep your waiting-period credit by moving to a personal policy.</span></div>
+    <div class="msg warn">${ic('health_and_safety')}<div><div class="t">Health cover ends 18 Dec</div><div>Port it to keep your waiting-period credit.</div><div class="a"><button data-act="port">Start porting</button></div></div></div>
+    <div class="card"><div class="hd"><h2>Documents</h2>${ic('lock','sm')}<span class="sub">Only you</span></div><div class="list">${docs.map(([t,s,c])=>`<div class="row">${ic('description')}<span class="grow">${t}</span>${loz(s,c)}</div>`).join('')}</div></div>
   </div><div class="col">
-    <div class="card yl"><div class="row">${ic('record_voice_over','','color:var(--yel)')}<b style="font-weight:500">HR promise log</b></div>
-      ${S.promises.map(p=>`<div><b style="font-weight:500">${esc(p.t)}</b> · ${esc(p.x)}</div>`).join('')}
-      <form id="promiseForm" class="row" style="flex-wrap:wrap"><input class="inp grow" id="promiseText" placeholder="What did HR or your manager promise?" aria-label="New promise" style="min-width:200px"><button class="btn out" style="color:var(--yel)">Log promise</button></form>
-      <span class="muted">Dated notes help if a promise isn't kept. Write what was said, by whom, and how.</span></div>
-  </div></div>`;
+    <div class="card"><div class="hd"><h2>Promise log</h2>${info('Write what HR or your manager said, by whom and how. Dated notes help if a promise is not kept.')}</div>
+      <div class="list">${S.promises.map(p=>`<div class="row" style="align-items:flex-start;padding:6px 0"><div class="grow"><div class="sub">${esc(p.t)}</div><div>${esc(p.x)}</div></div></div>`).join('')}</div>
+      <form id="promiseForm" class="row"><input class="inp grow" id="promiseText" placeholder="What was promised?" aria-label="New promise"><button class="btn primary">Log</button></form></div>
+    <a class="card" href="#/family" style="text-decoration:none;color:inherit"><div class="row">${ic('family_restroom')}<span class="grow b">Family brief</span>${ic('chevron_right')}</div></a>
+  </div></div>`);
 }
 function viewFamily(){
   const h=S.hideSalary, r=runway();
-  return `<h1>Family brief</h1><p class="sub">Share the plan, not the panic</p>
+  return page('Family','Family brief',`
   <div class="grid g2"><div class="col">
-    <div class="card outline"><span class="lbl">Preview · what your family sees</span><span class="mid">Arjun is between jobs. Here's the plan.</span>
-      <div class="row">${ic('event')}<span class="grow">Money lasts until</span><b style="font-weight:500">${r.date.split(' ').slice(1).join(' ')}</b></div>
-      ${h?'':`<div class="row">${ic('savings')}<span class="grow">Money set aside</span><b style="font-weight:500">${L(r.pot)}</b></div>`}
-      <div class="row">${ic('home')}<span class="grow">Home-loan EMIs</span><b style="font-weight:500;color:var(--grn)">Covered</b></div>
-      <div class="row">${ic('work')}<span class="grow">This month</span><b style="font-weight:500">Upskilling + paid project</b></div>
-      <b style="font-weight:500">How you can help</b><span class="muted" style="font-size:14px">Ask about the plan, not the job hunt. A weekly dinner helps more than daily check-ins.</span></div>
+    <div class="card" style="border-top:3px solid var(--brand)"><span class="sub">Preview · what they see</span><span class="b" style="font-size:18px;line-height:24px">Arjun is between jobs. Here's the plan.</span>
+      <div class="list">
+        <div class="row">${ic('event')}<span class="grow">Money lasts until</span><b>${r.date.split(' ').slice(1).join(' ')}</b></div>
+        ${h?'':`<div class="row">${ic('savings')}<span class="grow">Set aside</span><b>${L(pot())}</b></div>`}
+        <div class="row">${ic('home')}<span class="grow">Home-loan EMIs</span>${loz('Covered','ok')}</div>
+        <div class="row">${ic('work')}<span class="grow">This month</span><b>Upskilling + project</b></div></div>
+      <div class="msg info">${ic('lightbulb')}<div>Ask about the plan, not the job hunt.</div></div></div>
   </div><div class="col">
-    <div class="card"><div class="row">${ic('visibility_off')}<span class="grow">Hide money amounts</span><button class="toggle ${h?'on':''}" data-act="hide" aria-label="Hide money amounts"></button></div>
-      <div class="row">${ic('translate')}<span class="grow">Language</span><span class="muted">English · Telugu · Hindi</span></div></div>
-    <button class="btn grn block" data-act="share">${ic('share')}Share on WhatsApp</button>
-  </div></div>`;
+    <div class="card"><div class="list">
+      <div class="row">${ic('visibility_off')}<span class="grow">Hide amounts</span><button class="toggle ${h?'on':''}" data-act="hide" aria-label="Hide amounts" aria-pressed="${h}"></button></div>
+      <div class="row">${ic('translate')}<span class="grow">Language</span><select class="inp" style="width:auto"><option>English</option><option>Telugu</option><option>Hindi</option></select></div></div>
+      <button class="btn primary block" data-act="share">${ic('share')}Share on WhatsApp</button></div>
+  </div></div>`);
 }
+
+/* ---------------- charts ---------------- */
+function drawRunway(){
+  const el=$('#runwayChart'); if(!el) return;
+  const W=el.clientWidth, H=el.clientHeight, pad={l:44,r:12,t:8,b:24};
+  const P=pot(), cut=cutSum();
+  const series=[{c:'var(--c1)', m:runway(cut).months, name:cut?'With cuts':'Balance'}];
+  if(cut) series.unshift({c:'var(--c-neutral)', m:runway(0).months, name:'Without cuts'});
+  const maxM=Math.max(1,Math.ceil(Math.max(...series.map(s=>s.m))+0.5));
+  const yMax=Math.ceil(P/200000)*200000||200000;
+  const x=t=>pad.l+(W-pad.l-pad.r)*t/maxM, y=v=>pad.t+(H-pad.t-pad.b)*(1-v/yMax);
+  const now=new Date(), mDate=t=>{const d=new Date(now); d.setDate(d.getDate()+Math.round(t*30.44)); return d;};
+  let g='';
+  const steps=Math.min(4,Math.round(yMax/200000)); for(let k=0;k<=steps;k++){ const v=yMax*k/steps; g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${pad.l-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-subtlest)">${v?'₹'+(v/100000)+' L':'0'}</text>`; }
+  for(let t=0;t<=maxM;t++){ g+=`<text x="${x(t)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--text-subtlest)">${t===0?'Now':fmtD(mDate(t),{month:'short'})}</text>`; }
+  const cur=series[series.length-1];
+  const area=`<path d="M${x(0)},${y(P)} L${x(cur.m)},${y(0)} L${x(0)},${y(0)} Z" fill="var(--c1)" opacity=".1"/>`;
+  const lines=series.map(s=>`<path d="M${x(0)},${y(P)} L${x(s.m)},${y(0)}" stroke="${s.c}" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('');
+  const end=`<circle cx="${x(cur.m)}" cy="${y(0)}" r="5" fill="var(--c1)" stroke="#fff" stroke-width="2"/><text x="${Math.min(x(cur.m),W-pad.r-4)}" y="${y(0)-12}" text-anchor="${x(cur.m)>W-90?'end':'middle'}" font-size="12" font-weight="600" fill="var(--text)">${runway(cut).short}</text>`;
+  el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Runway chart: balance falls from ${L(P)} to zero by ${runway(cut).date}">${g}${area}${lines}${end}<g id="xh" style="display:none"><line id="xhl" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--text-subtlest)"/>${series.map((s,i)=>`<circle id="xhd${i}" r="4" fill="${s.c}" stroke="#fff" stroke-width="2"/>`).join('')}</g><rect x="${pad.l}" y="0" width="${W-pad.l-pad.r}" height="${H}" fill="transparent" id="hit"/></svg>`;
+  const hit=el.querySelector('#hit'), xh=el.querySelector('#xh');
+  const move=e=>{ const pt=e.touches?e.touches[0]:e; const rect=el.getBoundingClientRect(); const t=Math.max(0,Math.min(maxM,(pt.clientX-rect.left-pad.l)/(W-pad.l-pad.r)*maxM));
+    xh.style.display=''; el.querySelector('#xhl').setAttribute('x1',x(t)); el.querySelector('#xhl').setAttribute('x2',x(t));
+    const vals=series.map((s,i)=>{const v=Math.max(0,P*(1-t/s.m)); const d=el.querySelector('#xhd'+i); d.setAttribute('cx',x(t)); d.setAttribute('cy',y(v)); return `${series.length>1?s.name+': ':''}${L(v)}`;});
+    showTip(`<b>${fmtD(mDate(t))}</b><br>${vals.join('<br>')}`, pt.clientX, pt.clientY); };
+  hit.addEventListener('mousemove',move); hit.addEventListener('touchmove',move,{passive:true}); hit.addEventListener('touchstart',move,{passive:true});
+  const leave=()=>{xh.style.display='none'; hideTip();}; hit.addEventListener('mouseleave',leave); hit.addEventListener('touchend',()=>setTimeout(leave,1200));
+}
+function showTip(html,cx,cy){ const t=$('#tip'); t.innerHTML=html; t.style.display='block'; const w=t.offsetWidth, h=t.offsetHeight; t.style.left=Math.max(8,Math.min(innerWidth-w-8,cx-w/2))+'px'; t.style.top=Math.max(8,cy-h-14)+'px'; }
+function hideTip(){ $('#tip').style.display='none'; }
+document.addEventListener('mouseover',e=>{ const t=e.target.closest('[data-tip]'); if(t){ const r=t.getBoundingClientRect(); showTip(esc(t.dataset.tip), r.left+r.width/2, r.top); } });
+document.addEventListener('mouseout',e=>{ if(e.target.closest('[data-tip]')) hideTip(); });
+document.addEventListener('focusin',e=>{ const t=e.target.closest('[data-tip]'); if(t){ const r=t.getBoundingClientRect(); showTip(esc(t.dataset.tip), r.left+r.width/2, r.top); } });
+document.addEventListener('focusout',hideTip);
+let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(drawRunway,120);});
 
 /* ---------------- router ---------------- */
 const VIEWS={money:viewMoney,people:viewPeople,plan:viewPlan,vault:viewVault,family:viewFamily};
-function route(){ return (location.hash.replace(/^#\/?/,'')||'home').split('?')[0]; }
+/* URL routing when hosted; in-memory routing inside previews (sandboxed frames block URL changes) */
+let URLNAV=/^(https?|file):$/.test(location.protocol);
+let memHash='#/home?m=calm';
+const H=()=> URLNAV ? location.hash : memHash;
+function route(){ return (H().replace(/^#\/?/,'')||'home').split('?')[0]; }
+const MODES=['calm','layoff','back'];
+function urlMode(){ const m=(H().split('?')[1]||'').match(/(?:^|&)m=(\w+)/); return m&&MODES.includes(m[1])?m[1]:null; }
 function render(){
-  const r=route(); renderShell(r);
+  const um=urlMode(); if(um&&um!==S.mode){ S.mode=um; save(); }
+  const r=route(); renderShell(r); hideTip();
   const v = VIEWS[r] || (S.mode==='calm'?viewCalm:S.mode==='layoff'?viewLayoff:viewBack);
   $('#view').innerHTML = v();
-  const pf=$('#promiseForm'); if(pf) pf.addEventListener('submit',e=>{e.preventDefault(); const t=$('#promiseText').value.trim(); if(!t) return; const d=new Date(); S.promises.push({t:d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),x:t}); save(); render(); toast('Promise logged with the date and time');});
+  drawRunway();
+  const pf=$('#promiseForm'); if(pf) pf.addEventListener('submit',e=>{e.preventDefault(); const t=$('#promiseText').value.trim(); if(!t) return; const d=new Date(); S.promises.push({t:fmtD(d)+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),x:t}); save(); render(); toast('Promise logged with date and time');});
 }
-window.addEventListener('hashchange',()=>{render(); window.scrollTo(0,0);});
+addEventListener('hashchange',()=>{render(); scrollTo(0,0);});
 
 /* ---------------- interactions ---------------- */
-function go(h){ if(location.hash===h) render(); else location.hash=h; }
+function closeAll(){ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open')); }
+function go(h){ if(!URLNAV){ memHash=h; render(); scrollTo(0,0); return; } if(location.hash===h) render(); else location.hash=h; }
 document.addEventListener('click',e=>{
+  const ln=e.target.closest('a[href^="#/"]'); if(ln && !URLNAV){ e.preventDefault(); go(ln.getAttribute('href')); return; }
+  if(!e.target.closest('.stage')) document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open'));
   const b=e.target.closest('[data-act],[data-cut],[data-pledge]'); if(!b) return;
   if(b.dataset.cut){ S.cuts[b.dataset.cut]=!S.cuts[b.dataset.cut]; save(); render(); return; }
   if(b.dataset.pledge){ S.pledge[b.dataset.pledge]=!S.pledge[b.dataset.pledge]; save(); render(); return; }
   const a=b.dataset.act, dlg=$('#signDlg');
   switch(a){
-    case 'laidoff': S.mode='layoff'; save(); go('#/home'); toast('Layoff mode on. One step at a time.'); break;
-    case 'calm': S.mode='calm'; save(); go('#/home'); break;
+    case 'stage': { const m=b.nextElementSibling, open=m.classList.contains('open'); closeAll(); if(!open) m.classList.add('open'); break; }
+    case 'laidoff': closeAll(); S.mode='layoff'; save(); go('#/home?m=layoff'); toast('Layoff mode on. One step at a time.'); break;
+    case 'calm': closeAll(); S.mode='calm'; save(); go('#/home?m=calm'); break;
+    case 'accept': closeAll(); S.mode='back'; save(); go('#/home?m=back'); toast('Congratulations, Arjun'); break;
+    case 'reset': closeAll(); S=structuredClone(DEFAULT); save(); go('#/home?m=calm'); toast('Prototype reset'); break;
+    case 'nextdone': { const i=S.checklist.indexOf(false); if(i>=0){ S.checklist[i]=true; save(); render(); toast('Done. Next step is ready.'); } break; }
     case 'sign': dlg.showModal(); break;
     case 'close': dlg.close(); break;
-    case 'copy': navigator.clipboard?.writeText($('#tmpl').textContent).then(()=>toast('Email copied'),()=>toast('Copy failed: select the text instead')); break;
-    case 'lawyer': S.callback=true; save(); if(dlg.open) dlg.close(); render(); toast('Lawyer callback requested · usually within 4 hours'); break;
-    case 'sign-query': S.signed=true; save(); render(); toast('Your name is added to the joint query'); break;
-    case 'duesletter': toast('Letter drafted: leave encashment is overdue under the Code on Wages'); break;
+    case 'copy': navigator.clipboard?.writeText($('#tmpl').textContent).then(()=>toast('Email copied'),()=>toast('Select the text to copy it')); break;
+    case 'lawyer': S.callback=true; save(); if(dlg.open) dlg.close(); render(); toast('Lawyer will call within ~4 hours'); break;
+    case 'sign-query': S.signed=true; save(); render(); toast('Your name is on the joint query'); break;
+    case 'duesletter': toast('Dues letter drafted'); break;
+    case 'port': toast('Porting request started'); break;
     case 'call': toast('Calling Meera…'); break;
     case 'msg': toast('Message sent to Meera'); break;
-    case 'referral': S.referral=true; save(); render(); toast('Priya will get your request'); break;
-    case 'script': toast('Script: "Thank you. Based on the market range for this role, could we meet at ₹20.5 L?"'); break;
-    case 'accept': S.mode='back'; save(); go('#/home'); toast('Congratulations, Arjun'); break;
-    case 'outcome': S.outcome=true; save(); render(); toast('Outcome recorded. Thank you for helping the next person.'); break;
+    case 'referral': S.referral=true; save(); render(); toast('Referral requested from Priya'); break;
+    case 'script': toast('"Based on the market range, could we meet at ₹20.5 L?"'); break;
+    case 'outcome': S.outcome=true; save(); render(); toast('Thanks for helping the next person'); break;
     case 'hide': S.hideSalary=!S.hideSalary; save(); render(); break;
-    case 'share': { const text='Arjun is between jobs. Money lasts until '+runway().date+'. EMIs are covered. How you can help: ask about the plan, not the job hunt.'; if(navigator.share) navigator.share({title:'Family brief',text}).catch(()=>{}); else { navigator.clipboard?.writeText(text); toast('Brief copied. Paste it into WhatsApp.'); } break; }
+    case 'share': { const text='Arjun is between jobs. Money lasts until '+runway().date+'. EMIs are covered. Ask about the plan, not the job hunt.'; if(navigator.share) navigator.share({title:'Family brief',text}).catch(()=>{}); else { navigator.clipboard?.writeText(text); toast('Brief copied. Paste it into WhatsApp.'); } break; }
   }
 });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open')); });
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.fix!==undefined){ S.fixes[+t.dataset.fix]=t.checked; save(); render(); }
   if(t.dataset.chk!==undefined){ S.checklist[+t.dataset.chk]=t.checked; save(); render(); }
-  if(t.dataset.money){ const v=Math.max(0,+t.value||0); S.money[t.dataset.money]=v; save(); render(); }
+  if(t.dataset.money){ S.money[t.dataset.money]=Math.max(0,+t.value||0); save(); render(); const d=document.querySelector('details'); if(d) d.open=true; }
   if(t.dataset.offer!==undefined){ S.offer=Math.max(1,+t.value||S.offer); save(); render(); }
 });
-$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity','money'],['meera|godparent|batch|lawyer|people|peer','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer", "payslips" or "family"'); });
-$('#resetBtn').addEventListener('click',()=>{ S=structuredClone(DEFAULT); save(); go('#/home'); toast('Prototype reset to the start of the story'); });
+$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['meera|godparent|batch|lawyer|people','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
+
+if(URLNAV && !urlMode()){ try{ history.replaceState(null,'','#/home?m=calm'); }catch(e){ URLNAV=false; } }
+if(!urlMode()) S.mode='calm';
+save();
 render();
 </script>
 </body>
