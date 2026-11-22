@@ -253,7 +253,7 @@ html{background:#DCDFE4}
     <div class="b" style="font-size:12px;color:var(--text-subtle)">Ask for 48 hours, in writing</div>
     <div class="quote" id="tmpl">Dear Neha, before I sign anything, I'd like 48 hours and the full exit terms (notice, severance, F&amp;F, health cover) in writing.</div>
   </div>
-  <div class="mf"><button class="btn subtle" data-act="close">Close</button><button class="btn" data-act="copy"><span class="ms">content_copy</span>Copy email</button><button class="btn primary" data-act="lawyer">Call a lawyer</button></div>
+  <div class="mf"><button class="btn subtle" data-act="close">Close</button><button class="btn" data-act="copy"><span class="ms">content_copy</span>Copy email</button><button class="btn primary" data-act="lawyer">Get legal help</button></div>
 </dialog>
 <div class="flag" id="flag" role="status" aria-live="polite"><span class="ms">check_circle</span><div id="flagT"></div></div>
 <div id="tip" role="tooltip"></div>
@@ -349,7 +349,7 @@ function viewLayoff(){
   const items=['Don\'t sign anything','Enter your 3 money numbers','Save payslips & offer letter','Ask HR for terms in writing','Check when health cover ends','Tell one person you trust'];
   const next=S.checklist.indexOf(false);
   return page('Home','Day 3 · one step at a time',`
-  <div class="msg err" style="margin-bottom:16px">${ic('error')}<div><div class="t">Asked to resign? Don't sign yet.</div><div class="a"><button data-act="sign">What signing changes</button><button data-act="lawyer">${S.callback?'Lawyer callback requested':'Call a lawyer'}</button></div></div></div>
+  <div class="msg err" style="margin-bottom:16px">${ic('error')}<div><div class="t">Asked to resign? Don't sign yet.</div><div class="a"><button data-act="sign">What signing changes</button><button data-act="lawyer">${S.callback?'Legal help requested':'Get legal help'}</button></div></div></div>
   <div class="grid g3 tiles" style="margin-bottom:16px">
     <a class="card stat" href="#/money" style="text-decoration:none;color:inherit"><span class="k">Runway</span><span class="v">${r.months.toFixed(1)} mo</span><span class="s">Until ${r.short}</span></a>
     ${tile('First 48 hours',`${done}/6`,'',prog(done/6*100, done===6?'ok':''))}
@@ -423,7 +423,7 @@ function viewPeople(){
       <div class="row" style="border-top:1px solid var(--border)">${ic('call')}<span class="grow">Next call</span><b>Today, 7 pm</b></div>
       <div class="btns"><button class="btn primary" data-act="call">${ic('call')}Call</button><button class="btn" data-act="msg">${ic('chat')}Message</button></div></div>
     <div class="card"><div class="hd"><h2>Experts</h2></div><div class="list">
-      <div class="row">${ic('gavel')}<span class="grow">Labour lawyer</span><span class="right-t">~4 h reply</span></div>
+      <div class="row">${ic('gavel')}<span class="grow">Legal-aid partner</span><span class="right-t">Free · verified</span></div>
       <div class="row">${ic('account_balance_wallet')}<span class="grow">Money counsellor</span><span class="right-t">1st free</span></div>
       <div class="row">${ic('handshake')}<span class="grow">Negotiation coach</span><span class="right-t">Pay after hire</span></div></div></div>
     <div class="msg info">${ic('favorite')}<div>Feeling low? Tele-MANAS · <b>14416</b> (free, 24×7)</div></div>
@@ -571,7 +571,7 @@ document.addEventListener('click',e=>{
     case 'sign': dlg.showModal(); break;
     case 'close': dlg.close(); break;
     case 'copy': navigator.clipboard?.writeText($('#tmpl').textContent).then(()=>toast('Email copied'),()=>toast('Select the text to copy it')); break;
-    case 'lawyer': S.callback=true; save(); if(dlg.open) dlg.close(); render(); toast('Lawyer will call within ~4 hours'); break;
+    case 'lawyer': S.callback=true; save(); if(dlg.open) dlg.close(); render(); toast('A verified legal-aid partner will call within ~4 hours'); break;
     case 'sign-query': S.signed=true; save(); render(); toast('Your name is on the joint query'); break;
     case 'duesletter': toast('Dues letter drafted'); break;
     case 'port': toast('Porting request started'); break;
@@ -592,7 +592,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.money){ S.money[t.dataset.money]=Math.max(0,+t.value||0); save(); render(); const d=document.querySelector('details'); if(d) d.open=true; }
   if(t.dataset.offer!==undefined){ S.offer=Math.max(1,+t.value||S.offer); save(); render(); }
 });
-$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['meera|godparent|batch|lawyer|people','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
+$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['meera|godparent|batch|lawyer|legal|people','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
 
 if(URLNAV && !urlMode()){ try{ history.replaceState(null,'','#/home?m=calm'); }catch(e){ URLNAV=false; } }
 if(!urlMode()) S.mode='calm';
