@@ -87,7 +87,12 @@ h2{font-size:16px;line-height:20px;font-weight:600;margin:0}
 .sub{color:var(--text-subtlest);font-size:12px;line-height:16px}
 .row{display:flex;align-items:center;gap:10px;min-height:32px}
 .row .grow{flex:1;min-width:0}
+.list .row{padding:8px 0}
+.list .row:first-child{padding-top:2px}
+.list .row:last-child{padding-bottom:2px}
 .list .row+.row{border-top:1px solid var(--border)}
+.list .row>.ms{align-self:center}
+.card>.sub+.list,.card>.hd+.sub{margin-top:-4px}
 .b{font-weight:600}
 .right-t{color:var(--text-subtle);font-size:13px;white-space:nowrap}
 
@@ -205,7 +210,9 @@ dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;
   .g2,.g3,.g21{grid-template-columns:1fr}
   .stat .v{font-size:24px;line-height:28px}
   .tiles{grid-template-columns:repeat(3,1fr)!important;gap:8px}
-  .tiles .card{padding:12px}
+  .card{padding:16px}
+  .tiles .card{padding:12px;gap:6px}
+  .msg{padding:12px 14px;border-radius:6px}
   .tiles .stat .v{font-size:18px;line-height:22px}
   .tiles .stat .k{font-size:11px;line-height:14px}
   .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}
@@ -342,8 +349,8 @@ function viewCalm(){
   return page('Home','Good morning, Arjun',`
   <div class="grid g3 tiles" style="margin-bottom:16px">
     ${tile('Readiness',`${score}/10`,'',prog(score*10, score===10?'ok':''))}
-    ${tile('Safety fund','₹42,000','+₹3,000 / month')}
-    ${tile('Hot skill','UX research','Hiring ↑ 18%')}
+    ${tile('Safety fund','₹42k','+₹3k a month')}
+    ${tile('In demand','Research','64% of posts')}
   </div>
   <div class="grid g2"><div class="col">
     <div class="card"><div class="hd"><h2>Quick fixes</h2><span class="sub">${3-done} left</span></div>
@@ -390,7 +397,7 @@ function viewBack(){
   const pr=(k,t)=>`<div class="row"><span class="grow">${t}</span><button class="toggle ${p[k]?'on':''}" data-pledge="${k}" aria-label="${t}" aria-pressed="${!!p[k]}"></button></div>`;
   return page('Home','Welcome back, Arjun',`
   <div class="grid g3 tiles" style="margin-bottom:16px">
-    ${tile('Time between jobs','11 weeks','')}${tile('New salary',L(S.offer*100000),'+9% after asking')}${tile('Missed EMIs','0','')}
+    ${tile('Between jobs','11 wks','')}${tile('New salary',L(S.offer*100000),'+9% after ask')}${tile('Missed EMIs','0','')}
   </div>
   <div class="grid g2"><div class="col">
     <div class="card"><div class="hd"><h2>Your journey</h2></div><div class="tl">${tl.map(([t,d])=>`<div class="row"><span class="grow">${t}</span><span class="right-t">${d}</span></div>`).join('')}</div></div>
@@ -521,10 +528,10 @@ function viewPlan(){
     <div class="card"><div class="hd"><h2>Skills employers ask for</h2>${info('Antarāl does not run courses. It reads recent job posts for your role and city, so you can decide what to brush up and where to look.')}</div>
       <span class="sub">Product designer · Bengaluru · from 412 job posts, last 30 days</span>
       <div class="list">
-        <div class="row"><span class="grow">UX research</span><span class="sub">In 64% of posts</span>${loz('You have it','ok')}</div>
-        <div class="row"><span class="grow">Design systems</span><span class="sub">In 51%</span>${loz('You have it','ok')}</div>
-        <div class="row"><span class="grow">Prototyping with AI tools</span><span class="sub">In 38% · rising</span>${loz('Gap','warn')}</div>
-        <div class="row"><span class="grow">Visual design only</span><span class="sub">In 12% · falling</span>${loz('Less asked','bad')}</div></div>
+        <div class="row"><div class="grow"><div>UX research</div><div class="sub">In 64% of posts</div></div>${loz('You have it','ok')}</div>
+        <div class="row"><div class="grow"><div>Design systems</div><div class="sub">In 51%</div></div>${loz('You have it','ok')}</div>
+        <div class="row"><div class="grow"><div>Prototyping with AI tools</div><div class="sub">In 38% · rising</div></div>${loz('Gap','warn')}</div>
+        <div class="row"><div class="grow"><div>Visual design only</div><div class="sub">In 12% · falling</div></div>${loz('Less asked','bad')}</div></div>
       <div class="msg info">${ic('lightbulb')}<div>Lead with research and systems on your CV. Mention AI prototyping only if you’ve used it.</div></div></div>
   </div><div class="col">
     <div class="card"><div class="hd"><h2>Referral</h2></div><div class="row">${av('P','var(--c2)')}<div class="grow"><div class="b">Priya</div><div class="sub">Veteran at Zeta</div></div></div>
