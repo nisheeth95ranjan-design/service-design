@@ -278,9 +278,16 @@ const DEFAULT = {
     {q:'Is a 6-month contract role a bad sign on my CV after a layoff?',who:'Member · UX researcher',when:'yesterday',reply:{name:'Ananya',text:'No. Recruiters read it as staying active. Say what you shipped in those months.'},useful:8,replies:5,mine:false}
   ],
   bookSel:{who:'legal',slot:0,vault:true},
-  booking:null
+  booking:null,
+  docs:[
+    {t:'Offer letter',f:'offer_letter_finlo.pdf',d:'12 Mar 2024',kb:212},
+    {t:'Payslips (last 12)',f:'payslips_2025-26.zip',d:'1 Nov',kb:1840},
+    {t:'Form 16',f:'form16_FY25.pdf',d:'15 Jun',kb:388},
+    {t:'Termination letter',f:'termination_letter.pdf',d:'18 Nov',kb:96},
+    {t:'Relieving letter',f:null,d:null,kb:0}
+  ]
 };
-const KEY='antaral-ads-mobile-v1';
+const KEY='antaral-ads-mobile-v2';
 let S;
 try{ S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); S.cuts=Object.assign({},DEFAULT.cuts,S.cuts); }catch(e){ S = structuredClone(DEFAULT); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -331,7 +338,7 @@ const tile = (k,v,s,extra='') => `<div class="card stat"><span class="k">${k}</s
 /* ---------------- views ---------------- */
 function viewCalm(){
   const done=S.fixes.filter(Boolean).length, score=7+done;
-  const fixes=['Save last 3 payslips','Check when health cover ends','Add one skill to learn'];
+  const fixes=['Save last 3 payslips','Check when health cover ends','Check which skills are in demand'];
   return page('Home','Good morning, Arjun',`
   <div class="grid g3 tiles" style="margin-bottom:16px">
     ${tile('Readiness',`${score}/10`,'',prog(score*10, score===10?'ok':''))}
@@ -379,7 +386,7 @@ function viewLayoff(){
 }
 function viewBack(){
   const p=S.pledge, credits=2+2*Object.values(p).filter(Boolean).length;
-  const tl=[['Didn\'t sign the resignation','18 Nov'],['Batch query won +1 month','22 Nov'],['Family brief shared','2 Dec'],['Studio project started','15 Dec'],['Offer negotiated at Zeta','3 Feb']];
+  const tl=[['Didn\'t sign the resignation','18 Nov'],['Batch query won +1 month','22 Nov'],['Family brief shared','2 Dec'],['Skills gap checked','10 Dec'],['Offer negotiated at Zeta','3 Feb']];
   const pr=(k,t)=>`<div class="row"><span class="grow">${t}</span><button class="toggle ${p[k]?'on':''}" data-pledge="${k}" aria-label="${t}" aria-pressed="${!!p[k]}"></button></div>`;
   return page('Home','Welcome back, Arjun',`
   <div class="grid g3 tiles" style="margin-bottom:16px">
@@ -429,7 +436,7 @@ const ADVISORS={
 const SLOTS=['Today · 6:00 pm','Today · 7:30 pm','Tomorrow · 10:00 am'];
 function viewPeople(){
   const n=S.signed?15:14;
-  const seed=[['R','var(--c1)','Riya',"HR replied: they'll review by Friday.",false],['K','var(--c2)','Kabir','Got 2 months too. Adding my name.',false],['S','var(--c3)','Sana','An old client needs 3 designers for 6 weeks. Studio?',false]];
+  const seed=[['R','var(--c1)','Riya',"HR replied: they'll review by Friday.",false],['K','var(--c2)','Kabir','Got 2 months too. Adding my name.',false],['S','var(--c3)','Sana','Zeta is hiring 2 designers. Happy to refer anyone here.',false]];
   const feed=[...S.posts.map(p=>['A','var(--c3)','You',p,true]).reverse(),...seed];
   const bk=S.booking;
   return page('People','Your people',`
@@ -511,23 +518,28 @@ function viewPlan(){
       <div class="legend"><span><i style="background:#CCE0FF"></i>Market range</span><span><i style="background:var(--brand);border-radius:50%"></i>Their offer</span><span><i class="line" style="background:var(--text-subtle);width:2px;height:12px"></i>Walk-away</span></div>
       <div class="row" style="border-top:1px solid var(--border);padding-top:8px;flex-wrap:wrap"><div class="field" style="flex:0 1 180px"><label for="offer">Their offer (₹ L / year)</label><input id="offer" type="number" min="5" max="60" step="0.5" value="${o}" data-offer></div><span class="grow">${v[2]}</span></div>
       <div class="btns"><button class="btn primary" data-act="script">Get negotiation script</button><button class="btn" data-act="accept">Accept offer</button></div></div>
-    <div class="card"><div class="hd"><h2>Batch studio</h2>${loz('Active','ok')}</div>
-      <div class="row"><span class="grow">Kirana app redesign · 4 designers</span><b>₹2.4 L</b></div>${prog(50,'ok')}<span class="sub">Week 3 of 6</span></div>
+    <div class="card"><div class="hd"><h2>Skills employers ask for</h2>${info('Antarāl does not run courses. It reads recent job posts for your role and city, so you can decide what to brush up and where to look.')}</div>
+      <span class="sub">Product designer · Bengaluru · from 412 job posts, last 30 days</span>
+      <div class="list">
+        <div class="row"><span class="grow">UX research</span><span class="sub">In 64% of posts</span>${loz('You have it','ok')}</div>
+        <div class="row"><span class="grow">Design systems</span><span class="sub">In 51%</span>${loz('You have it','ok')}</div>
+        <div class="row"><span class="grow">Prototyping with AI tools</span><span class="sub">In 38% · rising</span>${loz('Gap','warn')}</div>
+        <div class="row"><span class="grow">Visual design only</span><span class="sub">In 12% · falling</span>${loz('Less asked','bad')}</div></div>
+      <div class="msg info">${ic('lightbulb')}<div>Lead with research and systems on your CV. Mention AI prototyping only if you’ve used it.</div></div></div>
   </div><div class="col">
-    <div class="card"><div class="hd"><h2>Skills in demand</h2><span class="sub">Bengaluru</span></div><div class="list">
-      <div class="row"><span class="grow">UX research</span>${loz('↑ 18%','ok')}</div>
-      <div class="row"><span class="grow">Motion design</span>${loz('Steady')}</div>
-      <div class="row"><span class="grow">Visual design</span>${loz('↓ Cuts','bad')}</div></div></div>
     <div class="card"><div class="hd"><h2>Referral</h2></div><div class="row">${av('P','var(--c2)')}<div class="grow"><div class="b">Priya</div><div class="sub">Veteran at Zeta</div></div></div>
       <div><button class="btn" data-act="referral" ${S.referral?'disabled':''}>${S.referral?'Requested':'Request referral'}</button></div></div>
   </div></div>`);
 }
 function viewVault(){
-  const docs=[['Offer letter','Saved','ok'],['Payslips (12)','Saved','ok'],['Form 16','Saved','ok'],['Relieving letter','Pending','warn']];
   return page('Vault','Vault',`
   <div class="grid g2"><div class="col">
     <div class="msg warn">${ic('health_and_safety')}<div><div class="t">Health cover ends 18 Dec</div><div>Port it to keep your waiting-period credit.</div><div class="a"><button data-act="port">Start porting</button></div></div></div>
-    <div class="card"><div class="hd"><h2>Documents</h2>${ic('lock','sm')}<span class="sub">Only you</span></div><div class="list">${docs.map(([t,s,c])=>`<div class="row">${ic('description')}<span class="grow">${t}</span>${loz(s,c)}</div>`).join('')}</div></div>
+    <div class="card"><div class="hd"><h2>Documents</h2>${loz('Only you','info')}<button class="btn primary" data-act="upload" data-i="-1">${ic('upload','sm')}Upload</button></div>
+      <span class="sub">Encrypted on your phone. PDF, JPG or PNG, up to 10 MB. Nothing is shared unless you choose to.</span>
+      <div class="list">${S.docs.map((d,i)=>`<div class="row">${ic(d.f?'description':'note_add')}<div class="grow" style="min-width:0"><div>${esc(d.t)}</div><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.f?esc(d.f)+' · '+d.d+' · '+(d.kb>=1024?(d.kb/1024).toFixed(1)+' MB':d.kb+' KB'):'Not uploaded yet'}</div></div>${d.f?`<button class="btn subtle" data-act="upload" data-i="${i}" aria-label="Replace ${esc(d.t)}">Replace</button>`:`<button class="btn" data-act="upload" data-i="${i}">${ic('upload','sm')}Upload</button>`}</div>`).join('')}</div>
+      <input type="file" id="fileIn" accept=".pdf,.jpg,.jpeg,.png,.zip" hidden></div>
+    ${S.docs.some(d=>!d.f)?`<div class="msg info">${ic('lightbulb')}<div><div class="t">No ${esc(S.docs.find(d=>!d.f).t.toLowerCase())} yet?</div><div>Antarāl drafts the request to HR for you.</div><div class="a"><button data-act="hrdraft">Draft request</button></div></div></div>`:''}
   </div><div class="col">
     <div class="card"><div class="hd"><h2>Promise log</h2>${info('Write what HR or your manager said, by whom and how. Dated notes help if a promise is not kept.')}</div>
       <div class="list">${S.promises.map(p=>`<div class="row" style="align-items:flex-start;padding:6px 0"><div class="grow"><div class="sub">${esc(p.t)}</div><div>${esc(p.x)}</div></div></div>`).join('')}</div>
@@ -544,7 +556,7 @@ function viewFamily(){
         <div class="row">${ic('event')}<span class="grow">Money lasts until</span><b>${r.date.split(' ').slice(1).join(' ')}</b></div>
         ${h?'':`<div class="row">${ic('savings')}<span class="grow">Set aside</span><b>${L(pot())}</b></div>`}
         <div class="row">${ic('home')}<span class="grow">Home-loan EMIs</span>${loz('Covered','ok')}</div>
-        <div class="row">${ic('work')}<span class="grow">This month</span><b>Upskilling + project</b></div></div>
+        <div class="row">${ic('work')}<span class="grow">This month</span><b>Applying + interviews</b></div></div>
       <div class="msg info">${ic('lightbulb')}<div>Ask about the plan, not the job hunt.</div></div></div>
   </div><div class="col">
     <div class="card"><div class="list">
@@ -642,6 +654,8 @@ document.addEventListener('click',e=>{
     case 'sign-query': S.signed=true; save(); render(); toast('Your name is on the joint query'); break;
     case 'duesletter': toast('Dues letter drafted'); break;
     case 'port': toast('Porting request started'); break;
+    case 'hrdraft': navigator.clipboard?.writeText('Dear Neha, could you please share my relieving letter and experience letter? Thank you, Arjun').catch(()=>{}); toast('Request to HR copied. Send it from your email.'); break;
+    case 'upload': { upTarget=+b.dataset.i; const fi=$('#fileIn'); if(fi){ fi.value=''; fi.click(); } break; }
     case 'call': toast('Calling Meera…'); break;
     case 'msg': toast('Message sent to Meera'); break;
     case 'referral': S.referral=true; save(); render(); toast('Referral requested from Priya'); break;
@@ -652,14 +666,20 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open')); });
+let upTarget=-1;
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='fileIn' && t.files && t.files[0]){ const f=t.files[0]; if(f.size>10*1024*1024){ toast('That file is over 10 MB'); return; }
+    const rec={f:f.name,d:fmtD(new Date()),kb:Math.max(1,Math.round(f.size/1024))};
+    if(upTarget>=0){ const was=!!S.docs[upTarget].f; Object.assign(S.docs[upTarget],rec); toast(S.docs[upTarget].t+(was?' replaced':' saved')); }
+    else { const n=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '); S.docs.push({t:n.charAt(0).toUpperCase()+n.slice(1),...rec}); toast('Saved to your Vault'); }
+    save(); render(); return; }
   if(t.dataset.fix!==undefined){ S.fixes[+t.dataset.fix]=t.checked; save(); render(); }
   if(t.dataset.chk!==undefined){ S.checklist[+t.dataset.chk]=t.checked; save(); render(); }
   if(t.dataset.money){ S.money[t.dataset.money]=Math.max(0,+t.value||0); save(); render(); const d=document.querySelector('details'); if(d) d.open=true; }
   if(t.dataset.offer!==undefined){ S.offer=Math.max(1,+t.value||S.offer); save(); render(); }
 });
-$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['circle|veteran|community|ask|question','circle'],['book|advisor|counsellor|coach|lawyer|legal','book'],['meera|godparent|batch|people','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
+$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['circle|veteran|community|ask|question','circle'],['book|advisor|counsellor|coach|lawyer|legal','book'],['meera|godparent|batch|people','people'],['offer|skill|referral|plan','plan'],['document|vault|payslip|promise|health|upload|letter','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
 
 if(URLNAV && !urlMode()){ try{ history.replaceState(null,'','#/home?m=calm'); }catch(e){ URLNAV=false; } }
 if(!urlMode()) S.mode='calm';
