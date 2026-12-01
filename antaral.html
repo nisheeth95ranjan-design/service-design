@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antarāl · Prototype</title>
+<title>Antarāl · Mobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -194,7 +194,7 @@ dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;
 .flag .ms{color:var(--success);font-variation-settings:"FILL" 1}
 
 /* ---------- mobile ---------- */
-@media (max-width:900px){
+@media all{
   .app{display:block}
   .topnav,.sidenav{display:none}
   .mobilebar{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px 0 16px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:10}
@@ -214,6 +214,19 @@ dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;
   .bottomnav a.on .ms{font-variation-settings:"FILL" 1}
   .flag{left:16px;bottom:80px}
   .menu{right:-4px}
+}
+
+/* phone frame on wide screens */
+html{background:#DCDFE4}
+.app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--sunken);position:relative}
+.bottomnav{left:50%!important;right:auto!important;transform:translateX(-50%);width:100%;max-width:420px}
+.flag{left:50%!important;transform:translate(-50%,16px);width:min(388px,calc(100% - 32px))}
+.flag.show{transform:translate(-50%,0)}
+@media (min-width:500px){
+  body{padding:24px 0;background:#DCDFE4}
+  .app{border-radius:28px;overflow:clip;box-shadow:var(--shadow-overlay);min-height:calc(100vh - 48px)}
+  .bottomnav{bottom:24px;border-radius:0 0 28px 28px}
+  .flag{bottom:104px}
 }
 </style>
 </head>
@@ -267,7 +280,7 @@ const DEFAULT = {
   bookSel:{who:'legal',slot:0,vault:true},
   booking:null
 };
-const KEY='antaral-ads-v1';
+const KEY='antaral-ads-mobile-v1';
 let S;
 try{ S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); S.cuts=Object.assign({},DEFAULT.cuts,S.cuts); }catch(e){ S = structuredClone(DEFAULT); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
