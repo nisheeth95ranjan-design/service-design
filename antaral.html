@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antarāl · Mobile</title>
+<title>Antarāl · Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -194,7 +194,7 @@ dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;
 .flag .ms{color:var(--success);font-variation-settings:"FILL" 1}
 
 /* ---------- mobile ---------- */
-@media all{
+@media (max-width:900px){
   .app{display:block}
   .topnav,.sidenav{display:none}
   .mobilebar{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px 0 16px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);z-index:10}
@@ -214,19 +214,6 @@ dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;
   .bottomnav a.on .ms{font-variation-settings:"FILL" 1}
   .flag{left:16px;bottom:80px}
   .menu{right:-4px}
-}
-
-/* phone frame on wide screens */
-html{background:#DCDFE4}
-.app{max-width:420px;margin:0 auto;min-height:100vh;background:var(--sunken);position:relative}
-.bottomnav{left:50%!important;right:auto!important;transform:translateX(-50%);width:100%;max-width:420px}
-.flag{left:50%!important;transform:translate(-50%,16px);width:min(388px,calc(100% - 32px))}
-.flag.show{transform:translate(-50%,0)}
-@media (min-width:500px){
-  body{padding:24px 0;background:#DCDFE4}
-  .app{border-radius:28px;overflow:clip;box-shadow:var(--shadow-overlay);min-height:calc(100vh - 48px)}
-  .bottomnav{bottom:24px;border-radius:0 0 28px 28px}
-  .flag{bottom:104px}
 }
 </style>
 </head>
@@ -270,9 +257,17 @@ const DEFAULT = {
   offer:18, hideSalary:true,
   promises:[{t:'18 Nov, 4:12 pm', x:'Neha (HR): severance will match the batch.'}],
   pledge:{god:true, call:true, ref:false},
-  outcome:false
+  outcome:false,
+  posts:[],
+  anon:true,
+  questions:[
+    {q:'HR wants my answer by Friday. Can I ask for the severance offer in writing first?',who:'Member · product designer',when:'2 h ago',reply:{name:'Rahul',text:'Yes. Ask by email so there’s a record. I did, and got one extra month.'},useful:12,replies:3,mine:false},
+    {q:'Is a 6-month contract role a bad sign on my CV after a layoff?',who:'Member · UX researcher',when:'yesterday',reply:{name:'Ananya',text:'No. Recruiters read it as staying active. Say what you shipped in those months.'},useful:8,replies:5,mine:false}
+  ],
+  bookSel:{who:'legal',slot:0,vault:true},
+  booking:null
 };
-const KEY='antaral-ads-mobile-v1';
+const KEY='antaral-ads-v1';
 let S;
 try{ S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY)||'{}')); S.cuts=Object.assign({},DEFAULT.cuts,S.cuts); }catch(e){ S = structuredClone(DEFAULT); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
@@ -311,7 +306,7 @@ function stageBtn(){
   <hr><button role="menuitem" data-act="reset">${ic('restart_alt','sm')}Reset prototype</button></div>`;
 }
 function renderShell(route){
-  const on = k => route===k;
+  const on = k => route===k || (k==='people' && (route==='circle'||route==='book'));
   $('#sidenav').innerHTML = `<div class="h">Your plan</div>${NAV.map(([k,l,i])=>`<a class="navi ${on(k)?'on':''}" href="#/${k}">${ic(i)}${l}</a>`).join('')}
     <div class="foot">Prototype · fictional data, stored only in this browser.</div>`;
   $('#bnav').innerHTML = NAV.filter(n=>n[0]!=='family').map(([k,l,i])=>`<a class="${on(k)||(route==='family'&&k==='vault')?'on':''}" href="#/${k}">${ic(i)}${l}</a>`).join('');
@@ -414,26 +409,75 @@ function viewMoney(){
       <div><button class="btn" data-act="duesletter">Draft dues letter</button></div></div>
   </div></div>`);
 }
+const ADVISORS={
+  legal:{name:'Legal-aid partner',icon:'gavel',use:'Before you sign anything',price:'₹299 a consult · 1 free a year on Plus',pay:'₹299'},
+  money:{name:'Money counsellor',icon:'account_balance_wallet',use:'Runway, EMIs, PF',price:'First session free',pay:'Free'},
+  nego:{name:'Negotiation coach',icon:'handshake',use:'Offers and severance',price:'Pay only after you’re hired',pay:'Pay after hire'}};
+const SLOTS=['Today · 6:00 pm','Today · 7:30 pm','Tomorrow · 10:00 am'];
 function viewPeople(){
   const n=S.signed?15:14;
-  const feed=[['R','var(--c1)','Riya','HR will review by Friday.'],['K','var(--c2)','Kabir','Got 2 months too. Signing.'],['S','var(--c3)','Sana','Client needs 3 designers for 6 weeks.']];
-  return page('People','People',`
+  const seed=[['R','var(--c1)','Riya',"HR replied: they'll review by Friday.",false],['K','var(--c2)','Kabir','Got 2 months too. Adding my name.',false],['S','var(--c3)','Sana','An old client needs 3 designers for 6 weeks. Studio?',false]];
+  const feed=[...S.posts.map(p=>['A','var(--c3)','You',p,true]).reverse(),...seed];
+  const bk=S.booking;
+  return page('People','Your people',`
+  ${bk?`<div class="msg ok" style="margin-bottom:16px">${ic('event_available')}<div><div class="t">${ADVISORS[bk.who].name} · ${SLOTS[bk.slot]}</div><div>Booked. ${bk.vault?'Your termination letter is shared from the Vault.':'No documents shared.'}</div><div class="a"><button data-act="cancelbook">Cancel booking</button></div></div></div>`:''}
   <div class="grid g2"><div class="col">
-    <div class="card"><div class="row">${av('M','var(--success)',48)}<div class="grow"><div class="b" style="font-size:16px">Meera</div><div class="sub">Your godparent · design lead · laid off 2024</div></div></div>
+    <div class="card"><div class="row">${av('M','var(--success)',48)}<div class="grow"><div class="b" style="font-size:16px">Meera · your godparent</div><div class="sub">Design lead · laid off 2024 · matched by role and city</div></div></div>
       <div class="row" style="border-top:1px solid var(--border)">${ic('call')}<span class="grow">Next call</span><b>Today, 7 pm</b></div>
       <div class="btns"><button class="btn primary" data-act="call">${ic('call')}Call</button><button class="btn" data-act="msg">${ic('chat')}Message</button></div></div>
-    <div class="card"><div class="hd"><h2>Experts</h2></div><div class="list">
-      <div class="row">${ic('gavel')}<span class="grow">Legal-aid partner</span><span class="right-t">Free · verified</span></div>
-      <div class="row">${ic('account_balance_wallet')}<span class="grow">Money counsellor</span><span class="right-t">1st free</span></div>
-      <div class="row">${ic('handshake')}<span class="grow">Negotiation coach</span><span class="right-t">Pay after hire</span></div></div></div>
-    <div class="msg info">${ic('favorite')}<div>Feeling low? Tele-MANAS · <b>14416</b> (free, 24×7)</div></div>
+    <a class="card" href="#/circle" style="text-decoration:none;color:inherit"><div class="hd"><h2>Veteran circle</h2>${loz('3 new replies','new')}</div>
+      <div class="row">${ic('forum','','color:var(--brand)')}<div class="grow"><div>UX &amp; product · Bengaluru</div><div class="sub">312 members · 18 veterans online</div></div>${ic('chevron_right')}</div></a>
+    <div class="card"><div class="hd"><h2>Advisors</h2>${loz('Verified','ok')}</div><div class="list">
+      ${Object.entries(ADVISORS).map(([k,v])=>`<div class="row">${ic(v.icon)}<div class="grow"><div>${v.name}</div><div class="sub">${v.price}</div></div><button class="btn link" data-act="book" data-who="${k}">Book</button></div>`).join('')}</div>
+      <div class="sub">Advisors are verified and never ranked or sold. Antarāl takes no commission.</div></div>
   </div><div class="col">
     <div class="card"><div class="hd"><h2>Finlo batch</h2>${loz('23 verified','info')}</div>
       <div><span class="b">Joint ask:</span> severance = batch median (3 months)</div>
       <div class="row"><span class="grow">${n} of 23 signed</span><span class="right-t">${Math.round(n/23*100)}%</span></div>${prog(n/23*100)}
       <div><button class="btn primary" data-act="sign-query" ${S.signed?'disabled':''}>${S.signed?'Name added':'Add my name'}</button></div></div>
-    <div class="card"><div class="hd"><h2>Batch feed</h2>${info('Facts only, no managers named. Moderated by an Antarāl veteran.')}</div><div class="list">
-      ${feed.map(([i,c,nm,t])=>`<div class="row" style="padding:6px 0;align-items:flex-start">${av(i,c,28)}<div class="grow"><div class="b">${nm}</div><div style="color:var(--text-subtle)">${t}</div></div></div>`).join('')}</div></div>
+    <div class="card"><div class="hd"><h2>Batch feed</h2>${loz('Members only','info')}</div>
+      <div class="row" style="align-items:flex-start;min-height:0">${ic('verified_user','sm','color:var(--success)')}<span class="sub" style="flex:1">Posted by verified members of this layoff · facts only, no manager names · a veteran moderator checks each post within 2 h</span></div>
+      <form id="postForm" class="row"><input class="inp grow" id="postText" placeholder="Share an update with your batch…" aria-label="Share an update"><button class="btn primary">Post</button></form>
+      <div class="list">${feed.map(([i,c,nm,t,mine])=>`<div class="row" style="padding:6px 0;align-items:flex-start">${av(i,c,28)}<div class="grow"><div class="b">${esc(nm)} ${mine?loz('Checking · 2 h','warn'):''}</div><div style="color:var(--text-subtle)">${esc(t)}</div></div></div>`).join('')}</div></div>
+    <div class="msg info">${ic('favorite')}<div><div class="t">Feeling low? Tele-MANAS · 14416</div><div>Free, 24×7. Meera checks in if you go quiet for 10 days.</div></div></div>
+  </div></div>`);
+}
+function viewCircle(){
+  const qs=S.questions;
+  return page('People / Veteran circle','Veteran circle',`
+  <div class="grid g21"><div class="col">
+    <div class="card"><div class="row">${ic('forum','','color:var(--brand)')}<div class="grow"><div class="b">UX &amp; product · Bengaluru</div><div class="sub">312 members · 18 veterans online now · answers usually within 2 h</div></div></div>
+      <form id="askForm" class="row"><input class="inp grow" id="askText" placeholder="Ask a question…" aria-label="Ask the veteran circle"><button class="btn primary">Ask</button></form>
+      <div class="row" style="min-height:0">${ic('visibility_off','sm')}<span class="grow sub">Post anonymously · only your role is shown</span><button class="toggle ${S.anon?'on':''}" data-act="anon" aria-label="Post anonymously" aria-pressed="${S.anon}"></button></div></div>
+    ${qs.map((q,i)=>`<div class="card"><div class="row" style="align-items:flex-start">${av('?','#8590A2',28)}<div class="grow"><div class="b">${esc(q.q)}</div><div class="sub">${esc(q.who)} · ${esc(q.when)}</div></div></div>
+      ${q.reply?`<div style="background:var(--sunken);border-radius:4px;padding:8px 12px"><div class="row" style="min-height:0;gap:8px">${av(q.reply.name[0],'var(--c1)',22)}<b>${q.reply.name}</b>${loz('Veteran','ok')}</div><div>${esc(q.reply.text)}</div></div>`:`<div class="msg warn">${ic('schedule')}<div>Waiting for a veteran · usually within 2 h</div></div>`}
+      <div class="row" style="min-height:0"><span class="grow sub">${q.useful} found this useful · ${q.replies} ${q.replies===1?'reply':'replies'}</span>${q.reply?`<button class="btn link" data-act="useful" data-i="${i}">Useful</button>`:''}</div></div>`).join('')}
+  </div><div class="col">
+    <div class="card"><div class="hd"><h2>How the circle works</h2></div><div class="list">
+      <div class="row">${ic('verified_user')}<span class="grow">Veterans are verified members who went through a layoff</span></div>
+      <div class="row">${ic('shield_person')}<span class="grow">Veterans moderate · no company or manager names</span></div>
+      <div class="row">${ic('toll')}<span class="grow">Helpers earn credits toward their own protection</span></div></div></div>
+    <a class="card" href="#/people" style="text-decoration:none;color:inherit"><div class="row">${ic('arrow_back')}<span class="grow b">Back to your people</span></div></a>
+  </div></div>`);
+}
+function viewBook(){
+  const b=S.bookSel, adv=ADVISORS[b.who];
+  return page('People / Book an advisor','Book an advisor',`
+  <div class="grid g21"><div class="col">
+    <div class="card"><div class="hd"><h2>Who do you need?</h2></div><div class="list">
+      ${Object.entries(ADVISORS).map(([k,v])=>`<button class="row" data-act="pick" data-who="${k}" style="border:0;background:none;width:100%;text-align:left;cursor:pointer;padding:8px 0">
+        <span style="width:16px;height:16px;border-radius:50%;flex:none;border:${b.who===k?'5px solid var(--brand)':'2px solid var(--border-input)'}"></span>
+        <span class="grow"><span class="${b.who===k?'b':''}" style="display:block">${v.name}</span><span class="sub">${v.use} · ${v.price}</span></span></button>`).join('')}</div></div>
+    <div class="card"><div class="hd"><h2>Pick a time</h2></div>
+      <div class="btns">${SLOTS.map((t,i)=>`<button class="btn ${b.slot===i?'primary':''}" data-act="slot" data-i="${i}">${t}</button>`).join('')}</div>
+      <div class="row">${ic('lock')}<span class="grow">Share my termination letter from the Vault</span><button class="toggle ${b.vault?'on':''}" data-act="bookvault" aria-label="Share from Vault" aria-pressed="${b.vault}"></button></div></div>
+  </div><div class="col">
+    <div class="card"><div class="hd"><h2>Summary</h2></div><div class="list">
+      <div class="row"><span class="grow">Advisor</span><b>${adv.name}</b></div>
+      <div class="row"><span class="grow">Time</span><b>${SLOTS[b.slot]}</b></div>
+      <div class="row"><span class="grow">Cost</span><b>${adv.pay}</b></div></div>
+      <button class="btn primary block" data-act="confirmbook">Confirm${adv.pay.startsWith('₹')?' · '+adv.pay:''}</button>
+      <div class="sub">${b.who==='legal'?'Free if you’re on Plus (1 a year) · ':''}Cancel any time before the call · Antarāl takes no commission</div></div>
   </div></div>`);
 }
 function viewPlan(){
@@ -533,7 +577,7 @@ document.addEventListener('focusout',hideTip);
 let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(drawRunway,120);});
 
 /* ---------------- router ---------------- */
-const VIEWS={money:viewMoney,people:viewPeople,plan:viewPlan,vault:viewVault,family:viewFamily};
+const VIEWS={money:viewMoney,people:viewPeople,plan:viewPlan,vault:viewVault,family:viewFamily,circle:viewCircle,book:viewBook};
 /* URL routing when hosted; in-memory routing inside previews (sandboxed frames block URL changes) */
 let URLNAV=/^(https?|file):$/.test(location.protocol);
 let memHash='#/home?m=calm';
@@ -547,6 +591,8 @@ function render(){
   const v = VIEWS[r] || (S.mode==='calm'?viewCalm:S.mode==='layoff'?viewLayoff:viewBack);
   $('#view').innerHTML = v();
   drawRunway();
+  const po=$('#postForm'); if(po) po.addEventListener('submit',e=>{e.preventDefault(); const t=$('#postText').value.trim(); if(!t) return; S.posts.push(t); save(); render(); toast('Posted · a veteran moderator checks it within 2 h');});
+  const ak=$('#askForm'); if(ak) ak.addEventListener('submit',e=>{e.preventDefault(); const t=$('#askText').value.trim(); if(!t) return; S.questions.unshift({q:t,who:S.anon?'Member · product designer':'Arjun · product designer',when:'just now',reply:null,useful:0,replies:0,mine:true}); save(); render(); toast('Question posted · veterans usually answer within 2 h');});
   const pf=$('#promiseForm'); if(pf) pf.addEventListener('submit',e=>{e.preventDefault(); const t=$('#promiseText').value.trim(); if(!t) return; const d=new Date(); S.promises.push({t:fmtD(d)+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),x:t}); save(); render(); toast('Promise logged with date and time');});
 }
 addEventListener('hashchange',()=>{render(); scrollTo(0,0);});
@@ -571,7 +617,15 @@ document.addEventListener('click',e=>{
     case 'sign': dlg.showModal(); break;
     case 'close': dlg.close(); break;
     case 'copy': navigator.clipboard?.writeText($('#tmpl').textContent).then(()=>toast('Email copied'),()=>toast('Select the text to copy it')); break;
-    case 'lawyer': S.callback=true; save(); if(dlg.open) dlg.close(); render(); toast('A verified legal-aid partner will call within ~4 hours'); break;
+    case 'lawyer': if(dlg.open) dlg.close(); S.bookSel.who='legal'; save(); go('#/book'); break;
+    case 'book': S.bookSel.who=b.dataset.who; save(); go('#/book'); break;
+    case 'pick': S.bookSel.who=b.dataset.who; save(); render(); break;
+    case 'slot': S.bookSel.slot=+b.dataset.i; save(); render(); break;
+    case 'bookvault': S.bookSel.vault=!S.bookSel.vault; save(); render(); break;
+    case 'confirmbook': S.booking={...S.bookSel}; if(S.bookSel.who==='legal') S.callback=true; save(); go('#/people'); toast(ADVISORS[S.booking.who].name+' booked · '+SLOTS[S.booking.slot]); break;
+    case 'cancelbook': S.booking=null; save(); render(); toast('Booking cancelled'); break;
+    case 'anon': S.anon=!S.anon; save(); render(); break;
+    case 'useful': { const q=S.questions[+b.dataset.i]; q.useful++; save(); render(); toast('Thanks · this helps others find good answers'); break; }
     case 'sign-query': S.signed=true; save(); render(); toast('Your name is on the joint query'); break;
     case 'duesletter': toast('Dues letter drafted'); break;
     case 'port': toast('Porting request started'); break;
@@ -592,7 +646,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.money){ S.money[t.dataset.money]=Math.max(0,+t.value||0); save(); render(); const d=document.querySelector('details'); if(d) d.open=true; }
   if(t.dataset.offer!==undefined){ S.offer=Math.max(1,+t.value||S.offer); save(); render(); }
 });
-$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['meera|godparent|batch|lawyer|legal|people','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
+$('#q').addEventListener('keydown',e=>{ if(e.key!=='Enter') return; const q=e.target.value.toLowerCase(); const map=[['runway|money|emi|pf|dues|f&f|gratuity|sip','money'],['circle|veteran|community|ask|question','circle'],['book|advisor|counsellor|coach|lawyer|legal','book'],['meera|godparent|batch|people','people'],['offer|skill|studio|referral|plan','plan'],['document|vault|payslip|promise|health','vault'],['family|parents|brief','family']]; const hit=map.find(([k])=>new RegExp(k).test(q)); if(hit) go('#/'+hit[1]); else toast('Try "runway", "Meera", "offer" or "family"'); });
 
 if(URLNAV && !urlMode()){ try{ history.replaceState(null,'','#/home?m=calm'); }catch(e){ URLNAV=false; } }
 if(!urlMode()) S.mode='calm';
