@@ -91,6 +91,9 @@ h2{font-size:16px;line-height:20px;font-weight:600;margin:0}
 .list .row:first-child{padding-top:2px}
 .list .row:last-child{padding-bottom:2px}
 .list .row+.row{border-top:1px solid var(--border)}
+.row.top{align-items:flex-start}
+.row.split{border-top:1px solid var(--border);padding-top:12px;flex-wrap:wrap}
+.reply{background:var(--sunken);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .list .row>.ms{align-self:center}
 .card>.sub+.list,.card>.hd+.sub{margin-top:-4px}
 .b{font-weight:600}
@@ -210,17 +213,53 @@ dialog .mf{padding:16px 24px 20px;display:flex;justify-content:flex-end;gap:8px;
   .g2,.g3,.g21{grid-template-columns:1fr}
   .stat .v{font-size:24px;line-height:28px}
   .tiles{grid-template-columns:repeat(3,1fr)!important;gap:8px}
-  .card{padding:16px}
-  .tiles .card{padding:12px;gap:6px}
-  .msg{padding:12px 14px;border-radius:6px}
+  .tiles .card{padding:12px}
   .tiles .stat .v{font-size:18px;line-height:22px}
   .tiles .stat .k{font-size:11px;line-height:14px}
   .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}
   .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;line-height:14px;font-weight:500;color:var(--text-subtle);min-width:60px;padding:4px 0;text-decoration:none}
   .bottomnav a.on,.bottomnav a.on .ms{color:var(--brand)}
   .bottomnav a.on .ms{font-variation-settings:"FILL" 1}
-  .flag{left:16px;bottom:80px}
+  .flag{left:16px;bottom:88px}
   .menu{right:-4px}
+
+  /* ---- spacing system (8-pt grid): page 16 · between blocks 16 · card 20 · inside card 16 · rows 12 ---- */
+  main{padding:20px 16px 112px}
+  h1{margin-bottom:20px}
+  .grid,.col{gap:16px}
+  .grid.tiles{gap:8px}
+  .card{padding:20px;gap:16px;border-radius:12px}
+  .card>.hd+.sub,.card>.hd+span.sub{margin-top:-12px}
+  .card .hd{min-height:24px;gap:8px}
+  .tiles .card{padding:14px 12px;gap:6px;border-radius:12px}
+  .tiles .stat .k{min-height:14px}
+  .list .row{padding:12px 0;min-height:44px}
+  .list .row:first-child{padding-top:0;min-height:32px}
+  .list .row:last-child{padding-bottom:0;min-height:32px}
+  .list .row:only-child{padding:0}
+  .row{gap:12px}
+  .row.split{padding-top:16px}
+  .msg{padding:14px 16px;gap:12px;border-radius:8px}
+  .msg .a{margin-top:8px}
+  .card .msg{margin-top:0}
+  .btn{height:40px;padding:0 16px;border-radius:6px}
+  .btn.link{height:auto;padding:0 4px}
+  .btns{gap:8px}
+  .inp,.field input{height:40px;border-radius:6px;padding:0 12px}
+  select.inp{padding:0 8px}
+  .field{gap:6px}
+  .fields{gap:12px}
+  .check{min-height:40px;gap:12px}
+  details>div{margin-top:16px;gap:16px}
+  .legend{gap:12px}
+  .reply{padding:12px 14px;border-radius:8px}
+  .hbar{min-height:36px}
+  .tl .row{min-height:40px}
+  .mobilebar{padding:0 12px 0 16px}
+  .bottomnav{padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  dialog{border-radius:12px}
+  dialog .mh{padding:20px 20px 8px} dialog .mb{padding:4px 20px 8px;gap:16px} dialog .mf{padding:16px 20px 20px}
+  .quote{border-radius:0 6px 6px 0;padding:12px 14px}
 }
 
 /* phone frame on wide screens */
@@ -414,7 +453,7 @@ function viewMoney(){
   return page('Money','Money',`
   <div class="grid g21"><div class="col">
     <div class="card"><div class="hd"><h2>Runway</h2><span class="loz ${r.months<3?'bad':r.months<6?'warn':'ok'}">${r.months.toFixed(1)} months</span></div>
-      <div class="sub" style="margin-top:-6px">Money lasts until <b style="color:var(--text)">${r.date}</b></div>
+      <div class="sub">Money lasts until <b style="color:var(--text)">${r.date}</b></div>
       ${cutSum()?`<div class="legend"><span><i class="line" style="background:var(--c1)"></i>With cuts</span><span><i class="line" style="background:var(--c-neutral)"></i>Without cuts</span></div>`:''}
       <div class="chart" id="runwayChart" style="height:200px"></div>
       <div class="list">${CUTS.map(([k,l,v,i])=>`<div class="row">${ic(i)}<span class="grow">${l} <span class="sub">${INR(v)}</span></span><span class="right-t">+${daysGained(v)} day${daysGained(v)===1?'':'s'}</span><button class="toggle ${S.cuts[k]?'on':''}" data-cut="${k}" aria-label="${l}" aria-pressed="${S.cuts[k]}"></button></div>`).join('')}</div></div>
@@ -465,7 +504,7 @@ function viewPeople(){
     <div class="card"><div class="hd"><h2>Batch feed</h2>${loz('Members only','info')}</div>
       <div class="row" style="align-items:flex-start;min-height:0">${ic('verified_user','sm','color:var(--success)')}<span class="sub" style="flex:1">Posted by verified members of this layoff · facts only, no manager names · a veteran moderator checks each post within 2 h</span></div>
       <form id="postForm" class="row"><input class="inp grow" id="postText" placeholder="Share an update with your batch…" aria-label="Share an update"><button class="btn primary">Post</button></form>
-      <div class="list">${feed.map(([i,c,nm,t,mine])=>`<div class="row" style="padding:6px 0;align-items:flex-start">${av(i,c,28)}<div class="grow"><div class="b">${esc(nm)} ${mine?loz('Checking · 2 h','warn'):''}</div><div style="color:var(--text-subtle)">${esc(t)}</div></div></div>`).join('')}</div></div>
+      <div class="list">${feed.map(([i,c,nm,t,mine])=>`<div class="row top">${av(i,c,28)}<div class="grow"><div class="b">${esc(nm)} ${mine?loz('Checking · 2 h','warn'):''}</div><div style="color:var(--text-subtle)">${esc(t)}</div></div></div>`).join('')}</div></div>
     <div class="msg info">${ic('favorite')}<div><div class="t">Feeling low? Tele-MANAS · 14416</div><div>Free, 24×7. Meera checks in if you go quiet for 10 days.</div></div></div>
   </div></div>`);
 }
@@ -477,7 +516,7 @@ function viewCircle(){
       <form id="askForm" class="row"><input class="inp grow" id="askText" placeholder="Ask a question…" aria-label="Ask the veteran circle"><button class="btn primary">Ask</button></form>
       <div class="row" style="min-height:0">${ic('visibility_off','sm')}<span class="grow sub">Post anonymously · only your role is shown</span><button class="toggle ${S.anon?'on':''}" data-act="anon" aria-label="Post anonymously" aria-pressed="${S.anon}"></button></div></div>
     ${qs.map((q,i)=>`<div class="card"><div class="row" style="align-items:flex-start">${av('?','#8590A2',28)}<div class="grow"><div class="b">${esc(q.q)}</div><div class="sub">${esc(q.who)} · ${esc(q.when)}</div></div></div>
-      ${q.reply?`<div style="background:var(--sunken);border-radius:4px;padding:8px 12px"><div class="row" style="min-height:0;gap:8px">${av(q.reply.name[0],'var(--c1)',22)}<b>${q.reply.name}</b>${loz('Veteran','ok')}</div><div>${esc(q.reply.text)}</div></div>`:`<div class="msg warn">${ic('schedule')}<div>Waiting for a veteran · usually within 2 h</div></div>`}
+      ${q.reply?`<div class="reply"><div class="row" style="min-height:0;gap:8px">${av(q.reply.name[0],'var(--c1)',22)}<b>${q.reply.name}</b>${loz('Veteran','ok')}</div><div>${esc(q.reply.text)}</div></div>`:`<div class="msg warn">${ic('schedule')}<div>Waiting for a veteran · usually within 2 h</div></div>`}
       <div class="row" style="min-height:0"><span class="grow sub">${q.useful} found this useful · ${q.replies} ${q.replies===1?'reply':'replies'}</span>${q.reply?`<button class="btn link" data-act="useful" data-i="${i}">Useful</button>`:''}</div></div>`).join('')}
   </div><div class="col">
     <div class="card"><div class="hd"><h2>How the circle works</h2></div><div class="list">
@@ -492,7 +531,7 @@ function viewBook(){
   return page('People / Book an advisor','Book an advisor',`
   <div class="grid g21"><div class="col">
     <div class="card"><div class="hd"><h2>Who do you need?</h2></div><div class="list">
-      ${Object.entries(ADVISORS).map(([k,v])=>`<button class="row" data-act="pick" data-who="${k}" style="border:0;background:none;width:100%;text-align:left;cursor:pointer;padding:8px 0">
+      ${Object.entries(ADVISORS).map(([k,v])=>`<button class="row" data-act="pick" data-who="${k}" style="border:0;background:none;width:100%;text-align:left;cursor:pointer">
         <span style="width:16px;height:16px;border-radius:50%;flex:none;border:${b.who===k?'5px solid var(--brand)':'2px solid var(--border-input)'}"></span>
         <span class="grow"><span class="${b.who===k?'b':''}" style="display:block">${v.name}</span><span class="sub">${v.use} · ${v.price}</span></span></button>`).join('')}</div></div>
     <div class="card"><div class="hd"><h2>Pick a time</h2></div>
@@ -523,7 +562,7 @@ function viewPlan(){
         ${[15,20,25].map(t=>`<span class="tick" style="left:${X(t)}%">₹${t} L</span>`).join('')}
       </div>
       <div class="legend"><span><i style="background:#CCE0FF"></i>Market range</span><span><i style="background:var(--brand);border-radius:50%"></i>Their offer</span><span><i class="line" style="background:var(--text-subtle);width:2px;height:12px"></i>Walk-away</span></div>
-      <div class="row" style="border-top:1px solid var(--border);padding-top:8px;flex-wrap:wrap"><div class="field" style="flex:0 1 180px"><label for="offer">Their offer (₹ L / year)</label><input id="offer" type="number" min="5" max="60" step="0.5" value="${o}" data-offer></div><span class="grow">${v[2]}</span></div>
+      <div class="row split"><div class="field" style="flex:0 1 180px"><label for="offer">Their offer (₹ L / year)</label><input id="offer" type="number" min="5" max="60" step="0.5" value="${o}" data-offer></div><span class="grow">${v[2]}</span></div>
       <div class="btns"><button class="btn primary" data-act="script">Get negotiation script</button><button class="btn" data-act="accept">Accept offer</button></div></div>
     <div class="card"><div class="hd"><h2>Skills employers ask for</h2>${info('Antarāl does not run courses. It reads recent job posts for your role and city, so you can decide what to brush up and where to look.')}</div>
       <span class="sub">Product designer · Bengaluru · from 412 job posts, last 30 days</span>
@@ -542,14 +581,14 @@ function viewVault(){
   return page('Vault','Vault',`
   <div class="grid g2"><div class="col">
     <div class="msg warn">${ic('health_and_safety')}<div><div class="t">Health cover ends 18 Dec</div><div>Port it to keep your waiting-period credit.</div><div class="a"><button data-act="port">Start porting</button></div></div></div>
-    <div class="card"><div class="hd"><h2>Documents</h2>${loz('Only you','info')}<button class="btn primary" data-act="upload" data-i="-1">${ic('upload','sm')}Upload</button></div>
+    <div class="card"><div class="hd"><h2>Documents</h2>${loz('Only you','info')}</div>
       <span class="sub">Encrypted on your phone. PDF, JPG or PNG, up to 10 MB. Nothing is shared unless you choose to.</span>
       <div class="list">${S.docs.map((d,i)=>`<div class="row">${ic(d.f?'description':'note_add')}<div class="grow" style="min-width:0"><div>${esc(d.t)}</div><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.f?esc(d.f)+' · '+d.d+' · '+(d.kb>=1024?(d.kb/1024).toFixed(1)+' MB':d.kb+' KB'):'Not uploaded yet'}</div></div>${d.f?`<button class="btn subtle" data-act="upload" data-i="${i}" aria-label="Replace ${esc(d.t)}">Replace</button>`:`<button class="btn" data-act="upload" data-i="${i}">${ic('upload','sm')}Upload</button>`}</div>`).join('')}</div>
       <input type="file" id="fileIn" accept=".pdf,.jpg,.jpeg,.png,.zip" hidden></div>
     ${S.docs.some(d=>!d.f)?`<div class="msg info">${ic('lightbulb')}<div><div class="t">No ${esc(S.docs.find(d=>!d.f).t.toLowerCase())} yet?</div><div>Antarāl drafts the request to HR for you.</div><div class="a"><button data-act="hrdraft">Draft request</button></div></div></div>`:''}
   </div><div class="col">
     <div class="card"><div class="hd"><h2>Promise log</h2>${info('Write what HR or your manager said, by whom and how. Dated notes help if a promise is not kept.')}</div>
-      <div class="list">${S.promises.map(p=>`<div class="row" style="align-items:flex-start;padding:6px 0"><div class="grow"><div class="sub">${esc(p.t)}</div><div>${esc(p.x)}</div></div></div>`).join('')}</div>
+      <div class="list">${S.promises.map(p=>`<div class="row top"><div class="grow"><div class="sub">${esc(p.t)}</div><div>${esc(p.x)}</div></div></div>`).join('')}</div>
       <form id="promiseForm" class="row"><input class="inp grow" id="promiseText" placeholder="What was promised?" aria-label="New promise"><button class="btn primary">Log</button></form></div>
     <a class="card" href="#/family" style="text-decoration:none;color:inherit"><div class="row">${ic('family_restroom')}<span class="grow b">Family brief</span>${ic('chevron_right')}</div></a>
   </div></div>`);
